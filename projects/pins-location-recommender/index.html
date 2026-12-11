@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sistem rekomendasi lokasi pemasangan billboard (OOH) berbasis Multi-Agent RAG, HyDE, PostgreSQL + PGVector, dan Human-in-the-Loop Interactive Intervention dengan Flask + HTMX, RBAC, serta 66 automated tests." />
+  <title>PINS — AI Billboard Location Recommender — Rakan Refaya Dewangga — Portfolio</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css" />
+</head>
+<body id="top">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../index.html">RRD<span>.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../../index.html#about">Tentang</a><a href="../../index.html#skills">Keahlian</a><a href="../../index.html#work">Proyek</a><a href="../../index.html#experience">Pengalaman</a><a href="../../index.html#contact">Kontak</a>
+        <a href="../../projects/index.html" class="active">Semua Proyek</a>
+      </nav>
+      <button class="menu" id="menuBtn" type="button" aria-label="Buka navigasi" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    
+    <div class="page-header">
+      <div class="wrap">
+        <div class="breadcrumb">
+          <a href="../../index.html">Beranda</a>
+          <span>/</span>
+          <a href="../../projects/index.html">Proyek</a>
+          <span>/</span>
+          <span>PINS — AI Billboard Location Recommender</span>
+        </div>
+
+        <div class="report-meta-row">
+          <span>PROJECT 01</span>
+          <span>·</span>
+          <span>AI / RAG &amp; MULTI-AGENT</span>
+          <span>·</span><span>2026-08</span>
+          <span>·</span>
+          <span>3 min read</span>
+          
+        </div>
+
+        <h1 class="page-title">PINS — AI Billboard Location Recommender<span style="color:#777777">.</span></h1>
+        <p class="page-lead">Sistem rekomendasi lokasi pemasangan billboard (OOH) berbasis Multi-Agent RAG, HyDE, PostgreSQL + PGVector, dan Human-in-the-Loop Interactive Intervention dengan Flask + HTMX, RBAC, serta 66 automated tests.</p>
+
+        <div class="tags" style="margin-top:20px;"><span>Multi-Agent RAG</span><span>PGVector</span><span>HyDE</span><span>LangChain</span><span>Flask + HTMX</span></div>
+
+        <div class="report-actions">
+          
+          
+          <a class="btn ghost" href="../../projects/index.html">← Semua Proyek</a>
+        </div>
+
+        
+          <div class="metrics-grid">
+            <div class="metric-box"><span>Arsitektur</span><strong>4 LLM Agents</strong></div><div class="metric-box"><span>Vector DB</span><strong>PGVector</strong></div><div class="metric-box"><span>Automated Tests</span><strong>66 Passed</strong></div><div class="metric-box"><span>Akses</span><strong>Internal System</strong></div>
+          </div>
+        
+      </div>
+    </div>
+
+    <section class="report-section">
+      <div class="wrap">
+        
+          <details class="toc-mobile">
+            <summary>Daftar Isi Laporan (5)</summary>
+            <ul class="toc-list"><li class="level-2"><a href="#1-arsitektur-multi-agent-rag-hybrid-search">1. Arsitektur Multi-Agent RAG &amp; Hybrid Search</a></li><li class="level-3"><a href="#matriks-4-agen-llm-embedding">Matriks 4 Agen LLM &amp; Embedding</a></li><li class="level-2"><a href="#2-formulasi-hybrid-structured-hyde-semantic-retrieval">2. Formulasi Hybrid Structured + HyDE Semantic Retrieval</a></li><li class="level-2"><a href="#3-arsitektur-web-asinkron-flask-htmx-polled-task">3. Arsitektur Web Asinkron (Flask + HTMX + Polled Task)</a></li><li class="level-2"><a href="#4-pipeline-data-ingestion-keamanan-rbac-automated-testing">4. Pipeline Data Ingestion, Keamanan RBAC &amp; Automated Testing</a></li></ul>
+          </details>
+        
+
+        <div class="report-layout">
+          <article class="prose">
+            <h1 id="pins-ai-billboard-location-recommender-system" tabindex="-1">PINS — AI Billboard Location Recommender System</h1>
+<p><strong>PINS (Location Recommender System)</strong> adalah sistem rekomendasi lokasi pemasangan media luar ruang (<em>Out-of-Home / OOH Billboard</em>) berbasis <strong>Multi-Agent RAG</strong>, <strong>Hybrid Vector Search (PostgreSQL + PGVector)</strong>, dan <strong>Human-in-the-Loop Interactive Intervention</strong>, yang saya bangun saat menjalani program magang <em>Artificial Intelligence Intern</em> di <strong>Warna Warni Media</strong>.</p>
+<div class="callout callout-important"><div class="callout-title">IMPORTANT</div><div class="callout-body"><p>Proyek ini merupakan sistem produksi internal perusahaan (<strong>closed-source</strong>). Demi menjaga kerahasiaan data aset billboard, kredensial, dan repositori perusahaan, kode sumber serta dataset tidak dipublikasikan dan seluruh arsitektur dirangkum secara konseptual.</p>
+</div></div>
+<h2 id="1-arsitektur-multi-agent-rag-hybrid-search" tabindex="-1">1. Arsitektur Multi-Agent RAG &amp; Hybrid Search</h2>
+<p>Sistem menerima masukan berupa <strong>dokumen tender PDF</strong> (diekstrak dengan <code>pymupdf4llm</code>) atau <strong>formulir kriteria manual</strong>, lalu mengekstrak kebutuhan kampanye ke skema terstruktur <strong>Pydantic v2</strong> (<code>TenderExtraction</code>). Pengguna kemudian dapat memverifikasi dan menyesuaikan filter fisik secara interaktif sebelum pipeline <strong>HyDE (<em>Hypothetical Document Embeddings</em>)</strong> serta <em>vector search</em> <strong>PGVector</strong> dijalankan.</p>
+<figure class="report-visual report-mermaid-wrap"><pre class="mermaid">flowchart TD
+  A[&quot;PDF Tender / Input Manual&quot;] --&gt; B[&quot;Extractor Agent (pymupdf4llm + Pydantic v2)&quot;]
+  B --&gt; C[&quot;Human-in-the-Loop Filter Intervention&quot;]
+  C --&gt; D[&quot;PostgreSQL Structured Filtering&quot;]
+  D --&gt; E[&quot;HyDE Analyzer Agent&quot;]
+  E --&gt; F[&quot;PGVector Cosine Similarity Search&quot;]
+  F --&gt; G[&quot;Recommender Re-Ranking Agent&quot;]
+  G --&gt; H[&quot;Rekomendasi Terurut + Export CSV/XLSX&quot;]</pre></figure>
+<h3 id="matriks-4-agen-llm-embedding" tabindex="-1">Matriks 4 Agen LLM &amp; Embedding</h3>
+<p>Seluruh agen LLM diorkestrasi melalui gateway terpusat (<code>temperature = 0.1</code>) untuk memisahkan tugas ekstraksi dokumen, pengayaan konteks spasial, pembentukan kueri hipotesis, hingga penyusunan justifikasi akhir:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Komponen / Agen</th>
+<th style="text-align:left">Model yang Digunakan</th>
+<th style="text-align:left">Peran Utama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>agent_extractor</code></strong></td>
+<td style="text-align:left"><code>gemini-3.5-flash</code> (via LiteLLM)</td>
+<td style="text-align:left">Mengekstrak kota, jenis media, ukuran, dan orientasi ke skema <code>TenderExtraction</code> dengan konteks metadata DB.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>agent_poi_generator</code></strong></td>
+<td style="text-align:left"><code>gemini-3.5-flash</code> (via LiteLLM)</td>
+<td style="text-align:left">Mensintesis narasi <em>Point of Interest (POI)</em> dan profil audiens sekitar koordinat saat <em>ingestion</em>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>agent_analyzer</code></strong></td>
+<td style="text-align:left"><code>gpt-oss-120b</code> (Groq via LiteLLM)</td>
+<td style="text-align:left">Menghasilkan profil produk serta deskripsi lokasi billboard hipotesis (<strong>strategi HyDE</strong>).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>agent_recommender</code></strong></td>
+<td style="text-align:left"><code>gpt-oss-120b</code> (Groq via LiteLLM)</td>
+<td style="text-align:left">Melakukan <em>re-ranking</em> kandidat dari PGVector dan menyusun justifikasi bisnis tiap lokasi.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Embedding Model</strong></td>
+<td style="text-align:left"><code>microsoft/harrier-oss-v1-0.6b</code></td>
+<td style="text-align:left">Mengonversi deskripsi billboard dan kueri HyDE menjadi vektor semantik di <code>langchain-postgres</code> PGVector.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-formulasi-hybrid-structured-hyde-semantic-retrieval" tabindex="-1">2. Formulasi Hybrid Structured + HyDE Semantic Retrieval</h2>
+<p>Pendekatan pencarian murni berbasis vektor sering meloloskan kandidat yang salah kota atau ukuran fisiknya tidak sesuai kontrak tender. Oleh karena itu, sistem menerapkan <strong>penyaringan relasional terlebih dahulu</strong>, baru menghitung kedekatan semantik memakai representasi hipotesis HyDE <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>q</mi></msub><mo>=</mo><msub><mtext>LLM</mtext><mtext>HyDE</mtext></msub><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h_q = \text{LLM}_{\text{HyDE}}(q)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">q</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord text"><span class="mord">LLM</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">HyDE</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mclose">)</span></span></span></span>:</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">C</mi><mtext>struct</mtext></msub><mo>=</mo><mo stretchy="false">{</mo><mi>b</mi><mo>∈</mo><mi mathvariant="script">D</mi><mo>∣</mo><msub><mtext>Filter</mtext><mtext>SQL</mtext></msub><mo stretchy="false">(</mo><mi>b</mi><mo separator="true">,</mo><mtext>Kota</mtext><mo separator="true">,</mo><mtext>Tipe</mtext><mo separator="true">,</mo><mtext>Dimensi</mtext><mo separator="true">,</mo><mtext>Orientasi</mtext><mo stretchy="false">)</mo><mo stretchy="false">}</mo><mo separator="true">,</mo><mspace width="2em"/><mtext>score</mtext><mo stretchy="false">(</mo><mi>q</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>ϕ</mi><mo stretchy="false">(</mo><msub><mi>h</mi><mi>q</mi></msub><mo stretchy="false">)</mo><mo>⋅</mo><mi>ϕ</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><mrow><mi mathvariant="normal">∥</mi><mi>ϕ</mi><mo stretchy="false">(</mo><msub><mi>h</mi><mi>q</mi></msub><mo stretchy="false">)</mo><mi mathvariant="normal">∥</mi><mtext> </mtext><mi mathvariant="normal">∥</mi><mi>ϕ</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∥</mi></mrow></mfrac><mo separator="true">,</mo><mtext>  </mtext><mi>b</mi><mo>∈</mo><msub><mi mathvariant="script">C</mi><mtext>struct</mtext></msub></mrow><annotation encoding="application/x-tex">\mathcal{C}_{\text{struct}} = \{ b \in \mathcal{D} \mid \text{Filter}_{\text{SQL}}(b, \text{Kota}, \text{Tipe}, \text{Dimensi}, \text{Orientasi}) \}, \qquad \text{score}(q, b) = \frac{\phi(h_q) \cdot \phi(b)}{\|\phi(h_q)\|\,\|\phi(b)\|}, \; b \in \mathcal{C}_{\text{struct}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathcal" style="margin-right:0.0583em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0583em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">struct</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord text"><span class="mord">Filter</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">SQL</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">Kota</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">Tipe</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">Dimensi</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">Orientasi</span></span><span class="mclose">)}</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">score</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3991em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∥</span><span class="mord mathnormal">ϕ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">q</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord">∥</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∥</span><span class="mord mathnormal">ϕ</span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mord">∥</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">ϕ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">q</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">ϕ</span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathcal" style="margin-right:0.0583em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0583em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">struct</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div>
+<p>Kandidat teratas beserta metadata POI dan spesifikasinya lalu dievaluasi oleh <code>agent_recommender</code> untuk menghasilkan skor kesesuaian dan narasi rekomendasi yang siap diekspor ke <code>.csv</code> atau <code>.xlsx</code>.</p>
+<h2 id="3-arsitektur-web-asinkron-flask-htmx-polled-task" tabindex="-1">3. Arsitektur Web Asinkron (Flask + HTMX + Polled Task)</h2>
+<p>Karena inferensi multi-agen dan <em>vector search</em> memakan waktu beberapa detik, antarmuka web berbasis <strong>Flask + HTMX + Tailwind CSS</strong> mengimplementasikan pola <strong>Polled Task Architecture with Human Intervention</strong> di atas <code>ThreadPoolExecutor</code> agar <em>request</em> HTTP tidak pernah mengalami <em>timeout</em>.</p>
+<figure class="report-visual report-mermaid-wrap"><pre class="mermaid">sequenceDiagram
+  autonumber
+  actor User
+  participant Browser as Browser (HTMX)
+  participant Server as Flask Routes
+  participant Tasks as TaskManager
+  participant Worker as ThreadPoolExecutor
+
+  User-&gt;&gt;Browser: Upload PDF Tender / Isi Kriteria
+  Browser-&gt;&gt;Server: POST /submit
+  Server-&gt;&gt;Tasks: create_task() -&gt; PENDING
+  Server-&gt;&gt;Worker: submit(extract_tender)
+  Server--&gt;&gt;Browser: Partial Progress (Polling 1s)
+  Worker--&gt;&gt;Tasks: Ekstraksi Selesai -&gt; AWAITING_INTERVENTION
+  Browser-&gt;&gt;Server: GET /cek-status/task_id
+  Server--&gt;&gt;Browser: Form Intervensi Filter
+  User-&gt;&gt;Browser: Konfirmasi Filter &amp; Jalankan Rekomendasi
+  Browser-&gt;&gt;Server: POST /intervention/task_id
+  Server-&gt;&gt;Worker: submit(run_recommendation)
+  Worker--&gt;&gt;Tasks: Selesai -&gt; COMPLETED
+  Browser-&gt;&gt;Server: GET /cek-status/task_id
+  Server--&gt;&gt;Browser: Kartu Rekomendasi &amp; Tombol Export</pre></figure>
+<h2 id="4-pipeline-data-ingestion-keamanan-rbac-automated-testing" tabindex="-1">4. Pipeline Data Ingestion, Keamanan RBAC &amp; Automated Testing</h2>
+<ol>
+<li><strong>Automated Ingestion Pipeline:</strong> Mendukung unggah dataset <code>.csv</code>/<code>.xlsx</code> dilengkapi validasi skema wajib (<code>file_validation.py</code>), deteksi duplikasi koordinat terhadap DB (<code>check_duplication.py</code>), <em>reverse geocoding</em> otomatis, generasi narasi POI via LLM, hingga sinkronisasi ke PostgreSQL + PGVector.</li>
+<li><strong>Keamanan RBAC &amp; CLI:</strong> Endpoint web diamankan dengan <em>Role-Based Access Control</em> 3 tingkat (<code>User</code>, <code>Admin</code>, <code>SuperAdmin</code>) serta <em>password hashing</em> <code>pbkdf2_sha256</code>, disertai antarmuka CLI interaktif untuk operasi <em>offline/admin</em>.</li>
+<li><strong>Deterministic Test Suite (66 Passed Tests):</strong> Seluruh komponen <em>core</em>, <em>ingestion</em>, parser PDF, skema Pydantic, hingga rute Flask &amp; status <code>AWAITING_INTERVENTION</code> diuji melalui <strong>10 berkas <code>pytest</code></strong> (<code>FakeLLM</code> + <code>MockEngine</code>) secara terisolasi dan cepat tanpa ketergantungan jaringan atau database fisik.</li>
+</ol>
+
+          </article>
+
+          
+            <aside class="toc-sidebar" aria-label="Daftar Isi">
+              <div class="toc-title">Daftar Isi</div>
+              <ul class="toc-list"><li class="level-2"><a href="#1-arsitektur-multi-agent-rag-hybrid-search">1. Arsitektur Multi-Agent RAG &amp; Hybrid Search</a></li><li class="level-3"><a href="#matriks-4-agen-llm-embedding">Matriks 4 Agen LLM &amp; Embedding</a></li><li class="level-2"><a href="#2-formulasi-hybrid-structured-hyde-semantic-retrieval">2. Formulasi Hybrid Structured + HyDE Semantic Retrieval</a></li><li class="level-2"><a href="#3-arsitektur-web-asinkron-flask-htmx-polled-task">3. Arsitektur Web Asinkron (Flask + HTMX + Polled Task)</a></li><li class="level-2"><a href="#4-pipeline-data-ingestion-keamanan-rbac-automated-testing">4. Pipeline Data Ingestion, Keamanan RBAC &amp; Automated Testing</a></li></ul>
+            </aside>
+          
+        </div>
+
+        <nav class="report-pager" aria-label="Navigasi proyek">
+          <div></div>
+          
+            <a class="pager-card next" href="../../projects/ner-for-fraud-identification/index.html">
+              <span>Proyek Berikutnya →</span>
+              <strong>NER for Fraud Identification</strong>
+            </a>
+          
+        </nav>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Rakan Refaya Dewangga</span>
+      <span>-</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>
