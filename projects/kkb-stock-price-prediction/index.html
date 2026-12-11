@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aplikasi web prediksi harga saham berbasis Streamlit dan Yahoo Finance yang memadukan analisis fundamental serta teknikal menggunakan implementasi Multiple Linear Regression (MLR) from-scratch." />
+  <title>KKB Stock Price Prediction — Rakan Refaya Dewangga — Portfolio</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css" />
+</head>
+<body id="top">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../index.html">RRD<span>.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../../index.html#about">Tentang</a><a href="../../index.html#skills">Keahlian</a><a href="../../index.html#work">Proyek</a><a href="../../index.html#experience">Pengalaman</a><a href="../../index.html#contact">Kontak</a>
+        <a href="../../projects/index.html" class="active">Semua Proyek</a>
+      </nav>
+      <button class="menu" id="menuBtn" type="button" aria-label="Buka navigasi" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    
+    <div class="page-header">
+      <div class="wrap">
+        <div class="breadcrumb">
+          <a href="../../index.html">Beranda</a>
+          <span>/</span>
+          <a href="../../projects/index.html">Proyek</a>
+          <span>/</span>
+          <span>KKB Stock Price Prediction</span>
+        </div>
+
+        <div class="report-meta-row">
+          <span>PROJECT 07</span>
+          <span>·</span>
+          <span>DATA / PREDICTIVE</span>
+          <span>·</span><span>2025-08</span>
+          <span>·</span>
+          <span>1 min read</span>
+          <span>·</span><span class="oss-pill">Open Source</span>
+        </div>
+
+        <h1 class="page-title">KKB Stock Price Prediction<span style="color:#777777">.</span></h1>
+        <p class="page-lead">Aplikasi web prediksi harga saham berbasis Streamlit dan Yahoo Finance yang memadukan analisis fundamental serta teknikal menggunakan implementasi Multiple Linear Regression (MLR) from-scratch.</p>
+
+        <div class="tags" style="margin-top:20px;"><span>Multiple Linear Regression</span><span>Streamlit</span><span>Plotly</span><span>yfinance</span></div>
+
+        <div class="report-actions">
+          <a class="btn" href="https://github.com/rakan416/KKB-Stock-Price-Prediction" target="_blank" rel="noreferrer noopener">Lihat Source Code di GitHub ↗</a>
+          <a class="btn ghost" href="https://kkb-stock-price-prediction.streamlit.app" target="_blank" rel="noreferrer noopener">Live Demo ↗</a>
+          <a class="btn ghost" href="../../projects/index.html">← Semua Proyek</a>
+        </div>
+
+        
+          <div class="metrics-grid">
+            <div class="metric-box"><span>Model</span><strong>MLR From-Scratch</strong></div><div class="metric-box"><span>Analisis</span><strong>Fundamental &amp; Teknikal</strong></div><div class="metric-box"><span>Deploy</span><strong>Streamlit Live</strong></div><div class="metric-box"><span>Sumber Data</span><strong>Yahoo Finance</strong></div>
+          </div>
+        
+      </div>
+    </div>
+
+    <section class="report-section">
+      <div class="wrap">
+        
+          <details class="toc-mobile">
+            <summary>Daftar Isi Laporan (2)</summary>
+            <ul class="toc-list"><li class="level-2"><a href="#1-implementasi-multiple-linear-regression-normal-equation">1. Implementasi Multiple Linear Regression (Normal Equation)</a></li><li class="level-2"><a href="#2-alur-kerja-aplikasi-web">2. Alur Kerja Aplikasi Web</a></li></ul>
+          </details>
+        
+
+        <div class="report-layout">
+          <article class="prose">
+            <h1 id="kkb-stock-price-prediction" tabindex="-1">KKB Stock Price Prediction</h1>
+<p><strong>KKB Stock Price Prediction</strong> adalah aplikasi web interaktif berbasis <strong>Streamlit</strong> dan <strong>Yahoo Finance (<code>yfinance</code>)</strong> yang dirancang bersama <strong>M. Raihan Firdaus</strong> dan <strong>Lofian Rafi Q.</strong> untuk membantu analisis serta proyeksi pergerakan harga saham secara terukur melalui visualisasi <strong>Plotly</strong>.</p>
+<ul>
+<li><strong>Live Aplikasi:</strong> <a href="https://kkb-stock-price-prediction.streamlit.app" target="_blank" rel="noreferrer noopener">kkb-stock-price-prediction.streamlit.app</a></li>
+</ul>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><div class="callout-body"><p>Proyek ini menggabungkan perspektif <strong>Analisis Fundamental</strong> (evaluasi kesehatan laporan keuangan perusahaan untuk jangka panjang) dan <strong>Analisis Teknikal</strong> (pola harga historis &amp; volume untuk jangka pendek) menggunakan model <strong>Multiple Linear Regression (MLR)</strong> yang ditulis <em>from-scratch</em>.</p>
+</div></div>
+<h2 id="1-implementasi-multiple-linear-regression-normal-equation" tabindex="-1">1. Implementasi Multiple Linear Regression (Normal Equation)</h2>
+<p>Di dalam <code>app.py</code>, estimasi vektor koefisien regresi <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>β</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{\beta}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1523em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9579em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span></span></span></span> dihitung secara analitik menggunakan persamaan normal matriks beserta metrik determinasi <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>:</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>β</mi><mo>^</mo></mover><mo>=</mo><mo stretchy="false">(</mo><msup><mi>X</mi><mi mathvariant="normal">⊤</mi></msup><mi>X</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>X</mi><mi mathvariant="normal">⊤</mi></msup><mi>y</mi><mo separator="true">,</mo><mspace width="2em"/><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mtext>SSE</mtext><mtext>SST</mtext></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\hat{\beta} = (X^\top X)^{-1} X^\top y, \qquad R^2 = 1 - \frac{\text{SSE}}{\text{SST}} = 1 - \frac{\sum_{i=1}^{n}(y_i - \hat{y}_i)^2}{\sum_{i=1}^{n}(y_i - \bar{y})^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1523em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9579em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0528em;">β</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1491em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8991em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">SST</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">SSE</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.4978em;vertical-align:-0.994em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5038em;"><span style="top:-2.3057em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">ˉ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.6897em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.994em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><button type="button" class="copy-code-btn" data-copy-code>Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">MLR</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, data</span>):
+        X = [<span class="hljs-built_in">list</span>(i[:-<span class="hljs-number">1</span>]) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> data]
+        <span class="hljs-keyword">for</span> xi <span class="hljs-keyword">in</span> X:
+            xi.insert(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>)
+        X = np.array(X)
+        Y = np.array([[i[-<span class="hljs-number">1</span>]] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> data])
+        y_bar = <span class="hljs-built_in">sum</span>(Y) / <span class="hljs-built_in">len</span>(Y)
+        XT = X.T
+        <span class="hljs-variable language_">self</span>.B = np.dot(np.linalg.inv(np.dot(XT, X)), np.dot(XT, Y))
+        <span class="hljs-variable language_">self</span>.SST = <span class="hljs-built_in">sum</span>([(Y[i][<span class="hljs-number">0</span>] - y_bar) ** <span class="hljs-number">2</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(X))])
+        y_pred = <span class="hljs-variable language_">self</span>.predict([<span class="hljs-built_in">list</span>(i[:-<span class="hljs-number">1</span>]) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> data])
+        <span class="hljs-variable language_">self</span>.SSE = <span class="hljs-built_in">sum</span>([(Y[i][<span class="hljs-number">0</span>] - y_pred[i]) ** <span class="hljs-number">2</span> <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(X))])
+        <span class="hljs-variable language_">self</span>.R2 = <span class="hljs-number">1</span> - (<span class="hljs-variable language_">self</span>.SSE / <span class="hljs-variable language_">self</span>.SST)
+</code></pre></div>
+<h2 id="2-alur-kerja-aplikasi-web" tabindex="-1">2. Alur Kerja Aplikasi Web</h2>
+<figure class="report-visual report-mermaid-wrap"><pre class="mermaid">flowchart LR
+  A[&quot;Input Ticker Saham (Streamlit)&quot;] --&gt; B[&quot;Ambil Data Historis via yfinance&quot;]
+  B --&gt; C[&quot;Ekstraksi Fitur Fundamental &amp; Teknikal&quot;]
+  C --&gt; D[&quot;Prediksi Model MLR (.pickle)&quot;]
+  D --&gt; E[&quot;Visualisasi Interaktif Plotly&quot;]</pre></figure>
+
+          </article>
+
+          
+            <aside class="toc-sidebar" aria-label="Daftar Isi">
+              <div class="toc-title">Daftar Isi</div>
+              <ul class="toc-list"><li class="level-2"><a href="#1-implementasi-multiple-linear-regression-normal-equation">1. Implementasi Multiple Linear Regression (Normal Equation)</a></li><li class="level-2"><a href="#2-alur-kerja-aplikasi-web">2. Alur Kerja Aplikasi Web</a></li></ul>
+            </aside>
+          
+        </div>
+
+        <nav class="report-pager" aria-label="Navigasi proyek">
+          
+            <a class="pager-card" href="../../projects/news-content-clustering/index.html">
+              <span>← Proyek Sebelumnya</span>
+              <strong>Indonesian News Content Clustering</strong>
+            </a>
+          
+          
+            <a class="pager-card next" href="../../projects/transto-route-optimizer/index.html">
+              <span>Proyek Berikutnya →</span>
+              <strong>Transto — Travel Route Optimizer</strong>
+            </a>
+          
+        </nav>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Rakan Refaya Dewangga</span>
+      <span>-</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

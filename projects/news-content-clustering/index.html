@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Klasterisasi otomatis 2.500 artikel berita bahasa Indonesia dari Tribunnews dengan membandingkan representasi TF-IDF terhadap Word2Vec Wikipedia Indonesia (peningkatan Silhouette Score 5,08×)." />
+  <title>Indonesian News Content Clustering — Rakan Refaya Dewangga — Portfolio</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css" />
+</head>
+<body id="top">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../index.html">RRD<span>.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../../index.html#about">Tentang</a><a href="../../index.html#skills">Keahlian</a><a href="../../index.html#work">Proyek</a><a href="../../index.html#experience">Pengalaman</a><a href="../../index.html#contact">Kontak</a>
+        <a href="../../projects/index.html" class="active">Semua Proyek</a>
+      </nav>
+      <button class="menu" id="menuBtn" type="button" aria-label="Buka navigasi" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    
+    <div class="page-header">
+      <div class="wrap">
+        <div class="breadcrumb">
+          <a href="../../index.html">Beranda</a>
+          <span>/</span>
+          <a href="../../projects/index.html">Proyek</a>
+          <span>/</span>
+          <span>Indonesian News Content Clustering</span>
+        </div>
+
+        <div class="report-meta-row">
+          <span>PROJECT 06</span>
+          <span>·</span>
+          <span>NLP / UNSUPERVISED</span>
+          <span>·</span><span>2025-12</span>
+          <span>·</span>
+          <span>2 min read</span>
+          <span>·</span><span class="oss-pill">Open Source</span>
+        </div>
+
+        <h1 class="page-title">Indonesian News Content Clustering<span style="color:#777777">.</span></h1>
+        <p class="page-lead">Klasterisasi otomatis 2.500 artikel berita bahasa Indonesia dari Tribunnews dengan membandingkan representasi TF-IDF terhadap Word2Vec Wikipedia Indonesia (peningkatan Silhouette Score 5,08×).</p>
+
+        <div class="tags" style="margin-top:20px;"><span>Word2Vec</span><span>TF-IDF</span><span>Scikit-Learn</span><span>Gensim</span></div>
+
+        <div class="report-actions">
+          <a class="btn" href="https://github.com/rakan416/news-content-clustering" target="_blank" rel="noreferrer noopener">Lihat Source Code di GitHub ↗</a>
+          
+          <a class="btn ghost" href="../../projects/index.html">← Semua Proyek</a>
+        </div>
+
+        
+          <div class="metrics-grid">
+            <div class="metric-box"><span>Korpus</span><strong>2.500 Berita</strong></div><div class="metric-box"><span>Cluster</span><strong>10 Topik</strong></div><div class="metric-box"><span>Word2Vec</span><strong>0.1571 Silhouette</strong></div><div class="metric-box"><span>Gain vs TF-IDF</span><strong>5.08×</strong></div>
+          </div>
+        
+      </div>
+    </div>
+
+    <section class="report-section">
+      <div class="wrap">
+        
+          <details class="toc-mobile">
+            <summary>Daftar Isi Laporan (3)</summary>
+            <ul class="toc-list"><li class="level-2"><a href="#1-akuisisi-pembersihan-data-berita">1. Akuisisi &amp; Pembersihan Data Berita</a></li><li class="level-2"><a href="#2-perbandingan-ekstraksi-fitur-clustering-k-10">2. Perbandingan Ekstraksi Fitur &amp; Clustering (k = 10)</a></li><li class="level-3"><a href="#formulasi-tf-idf-sublinear-silhouette-coefficient">Formulasi TF-IDF Sublinear &amp; Silhouette Coefficient</a></li></ul>
+          </details>
+        
+
+        <div class="report-layout">
+          <article class="prose">
+            <h1 id="indonesian-news-content-clustering" tabindex="-1">Indonesian News Content Clustering</h1>
+<p>Proyek ini merupakan implementasi <em>Unsupervised Machine Learning</em> untuk mengelompokkan artikel berita berbahasa Indonesia secara otomatis berdasarkan isi konten (<em>body text</em>), dikerjakan bersama <strong>Kristian Bintang</strong> dan <strong>Nachla Fadilla</strong> sebagai tugas akhir mata kuliah <em>Text Processing</em>.</p>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><div class="callout-body"><p>Eksperimen ini membandingkan metode ekstraksi fitur leksikal <strong>TF-IDF</strong> dengan pendekatan semantik <strong>Word2Vec Wikipedia Bahasa Indonesia</strong> pada <strong>2.500 artikel berita Tribunnews</strong> bersih.</p>
+</div></div>
+<h2 id="1-akuisisi-pembersihan-data-berita" tabindex="-1">1. Akuisisi &amp; Pembersihan Data Berita</h2>
+<p>Data awal diambil dengan melakukan <em>web scraping</em> portal berita <strong>Tribunnews</strong>. Saat inspeksi awal, banyak entri mengandung <em>missing value tersembunyi</em> bertuliskan <code>&quot;Content not found&quot;</code> (terbaca <code>0 NaN</code> oleh <code>df.dropna</code> biasa). Setelah fungsi <code>cleaning_text</code> menormalisasi huruf kecil, menghapus tautan/emoji/tanda baca, serta mengosongkan teks dengan panjang <code>&lt; 15</code> karakter, terdeteksi <strong>520 entri kosong</strong> sehingga tersisa <strong>2.500 artikel berita</strong> yang siap dimodelkan (mayoritas <code>100–200</code> kata per berita).</p>
+<h2 id="2-perbandingan-ekstraksi-fitur-clustering-k-10" tabindex="-1">2. Perbandingan Ekstraksi Fitur &amp; Clustering (<code>k = 10</code>)</h2>
+<p>Dua skema representasi teks diuji memakai metode <em>Elbow</em> yang sama-sama menunjukkan titik tekuk paling jelas pada <strong><code>k = 10</code> cluster</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Metode Ekstraksi Fitur</th>
+<th style="text-align:left">Konfigurasi Utama</th>
+<th style="text-align:center">Silhouette Score</th>
+<th style="text-align:left">Interpretasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>TF-IDF</strong></td>
+<td style="text-align:left"><code>ngram_range=(1,2)</code>, <code>max_features=10000</code>, <code>sublinear_tf=True</code></td>
+<td style="text-align:center"><code>0.0309</code></td>
+<td style="text-align:left"><strong>High Noise:</strong> Berita lintas topik masih saling tercampur</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Word2Vec (Wiki-ID)</strong></td>
+<td style="text-align:left">Pretrained Wikipedia Indonesia 100-dim, <em>Mean Vector</em></td>
+<td style="text-align:center"><code>0.1571</code></td>
+<td style="text-align:left"><strong>5,08× Lebih Terstruktur:</strong> Pemisahan topik berbasis konteks makna</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="report-visual report-mermaid-wrap"><pre class="mermaid">flowchart LR
+  A[&quot;Scraping Tribunnews&quot;] --&gt; B[&quot;Cleaning Teks (520 Hidden Missing Removed)&quot;]
+  B --&gt; C[&quot;2.500 Artikel + Stopword Removal&quot;]
+  C --&gt; D[&quot;Ekstraksi TF-IDF (10K Fitur)&quot;]
+  C --&gt; E[&quot;Ekstraksi Word2Vec Wiki-ID (Mean 100-D)&quot;]
+  D --&gt; F[&quot;Clustering k=10 (Elbow) -&gt; Silhouette 0.0309&quot;]
+  E --&gt; G[&quot;Clustering k=10 (Elbow) -&gt; Silhouette 0.1571&quot;]</pre></figure>
+<h3 id="formulasi-tf-idf-sublinear-silhouette-coefficient" tabindex="-1">Formulasi TF-IDF Sublinear &amp; Silhouette Coefficient</h3>
+<p>Skema <code>sublinear_tf=True</code> meredam dominasi frekuensi kata yang terlalu tinggi memakai skala logaritmik, sementara kualitas pengelompokan tiap dokumen <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> dievaluasi dengan <em>Silhouette Score</em> <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s(i)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mclose">)</span></span></span></span>:</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mtext>tf</mtext><mtext>sub</mtext></msub><mo stretchy="false">(</mo><mi>t</mi><mo separator="true">,</mo><mi>d</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mtext>tf</mtext><mo stretchy="false">(</mo><mi>t</mi><mo separator="true">,</mo><mi>d</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>s</mi><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>b</mi><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo><mo>−</mo><mi>a</mi><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">{</mo><mi>a</mi><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mi>b</mi><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo><mo stretchy="false">}</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{tf}_{\text{sub}}(t, d) = 1 + \log(\text{tf}(t, d)), \qquad s(i) = \frac{b(i) - a(i)}{\max\{a(i),\, b(i)\}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord text"><span class="mord">tf</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">sub</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mopen">(</span><span class="mord text"><span class="mord">tf</span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mclose">))</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">s</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop">max</span><span class="mopen">{</span><span class="mord mathnormal">a</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mclose">)}</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">a</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>dengan <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a(i)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">a</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mclose">)</span></span></span></span> adalah jarak rata-rata intra-cluster dan <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">b(i)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mclose">)</span></span></span></span> adalah jarak rata-rata ke cluster terdekat lainnya.</p>
+<figure class="report-visual report-chart-wrap"><div class="chart-canvas-box" style="height:320px"><canvas class="report-chart" data-chart-b64="eyJ0eXBlIjoiYmFyIiwiZGF0YSI6eyJsYWJlbHMiOlsiVEYtSURGICgxLTIgZ3JhbSwgMTBLKSIsIldvcmQyVmVjIFByZXRyYWluZWQgKFdpa2ktSUQgMTAwLUQpIl0sImRhdGFzZXRzIjpbeyJsYWJlbCI6IlNpbGhvdWV0dGUgU2NvcmUiLCJkYXRhIjpbMC4wMzA5LDAuMTU3MV0sImJhY2tncm91bmRDb2xvciI6WyIjNjY2NjY2IiwiI2VmZWZlZiJdfV19LCJvcHRpb25zIjp7InJlc3BvbnNpdmUiOnRydWUsIm1haW50YWluQXNwZWN0UmF0aW8iOmZhbHNlLCJwbHVnaW5zIjp7ImxlZ2VuZCI6eyJkaXNwbGF5IjpmYWxzZX19LCJzY2FsZXMiOnsieCI6eyJ0aWNrcyI6eyJjb2xvciI6IiNiMGIwYjAifSwiZ3JpZCI6eyJjb2xvciI6IiMyNDI0MjQifX0sInkiOnsibWluIjowLCJtYXgiOjAuMiwidGlja3MiOnsiY29sb3IiOiIjYjBiMGIwIn0sImdyaWQiOnsiY29sb3IiOiIjMjQyNDI0In19fX19"></canvas></div><figcaption>Perbandingan Silhouette Score pada k = 10 cluster berita Tribunnews (Text_Processing.ipynb).</figcaption></figure>
+<div class="callout callout-tip"><div class="callout-title">TIP</div><div class="callout-body"><p>Representasi <em>Mean Vector Word2Vec</em> mampu meningkatkan <em>Silhouette Score</em> hingga <strong>5,08×</strong> (<code>0.1571</code> dibanding <code>0.0309</code>), menghasilkan kelompok topik yang jauh lebih kohesif untuk kebutuhan <em>news aggregator</em>, rekomendasi artikel, maupun <em>trend monitoring</em>.</p>
+</div></div>
+
+          </article>
+
+          
+            <aside class="toc-sidebar" aria-label="Daftar Isi">
+              <div class="toc-title">Daftar Isi</div>
+              <ul class="toc-list"><li class="level-2"><a href="#1-akuisisi-pembersihan-data-berita">1. Akuisisi &amp; Pembersihan Data Berita</a></li><li class="level-2"><a href="#2-perbandingan-ekstraksi-fitur-clustering-k-10">2. Perbandingan Ekstraksi Fitur &amp; Clustering (k = 10)</a></li><li class="level-3"><a href="#formulasi-tf-idf-sublinear-silhouette-coefficient">Formulasi TF-IDF Sublinear &amp; Silhouette Coefficient</a></li></ul>
+            </aside>
+          
+        </div>
+
+        <nav class="report-pager" aria-label="Navigasi proyek">
+          
+            <a class="pager-card" href="../../projects/pui-ai-document-retrieval/index.html">
+              <span>← Proyek Sebelumnya</span>
+              <strong>Automated Evidence Document Retrieval</strong>
+            </a>
+          
+          
+            <a class="pager-card next" href="../../projects/kkb-stock-price-prediction/index.html">
+              <span>Proyek Berikutnya →</span>
+              <strong>KKB Stock Price Prediction</strong>
+            </a>
+          
+        </nav>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Rakan Refaya Dewangga</span>
+      <span>-</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="../../assets/vendor/chartjs/chart.umd.min.js"></script>
+  <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

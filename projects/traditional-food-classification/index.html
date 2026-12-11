@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Klasifikasi 15 kategori makanan khas Indonesia pada ribuan citra tanpa label memakai arsitektur CoAtNet-2 dan Semi-Supervised Learning (Label Discovery 7 iterasi) untuk kompetisi ACTION 2025 (Peringkat 4 Kaggle)." />
+  <title>Indonesian Traditional Food Classification — Rakan Refaya Dewangga — Portfolio</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css" />
+</head>
+<body id="top">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../index.html">RRD<span>.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../../index.html#about">Tentang</a><a href="../../index.html#skills">Keahlian</a><a href="../../index.html#work">Proyek</a><a href="../../index.html#experience">Pengalaman</a><a href="../../index.html#contact">Kontak</a>
+        <a href="../../projects/index.html" class="active">Semua Proyek</a>
+      </nav>
+      <button class="menu" id="menuBtn" type="button" aria-label="Buka navigasi" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    
+    <div class="page-header">
+      <div class="wrap">
+        <div class="breadcrumb">
+          <a href="../../index.html">Beranda</a>
+          <span>/</span>
+          <a href="../../projects/index.html">Proyek</a>
+          <span>/</span>
+          <span>Indonesian Traditional Food Classification</span>
+        </div>
+
+        <div class="report-meta-row">
+          <span>PROJECT 01</span>
+          <span>·</span>
+          <span>COMPUTER VISION / SSL</span>
+          <span>·</span><span>2025-11</span>
+          <span>·</span>
+          <span>3 min read</span>
+          <span>·</span><span class="oss-pill">Open Source</span>
+        </div>
+
+        <h1 class="page-title">Indonesian Traditional Food Classification<span style="color:#777777">.</span></h1>
+        <p class="page-lead">Klasifikasi 15 kategori makanan khas Indonesia pada ribuan citra tanpa label memakai arsitektur CoAtNet-2 dan Semi-Supervised Learning (Label Discovery 7 iterasi) untuk kompetisi ACTION 2025 (Peringkat 4 Kaggle).</p>
+
+        <div class="tags" style="margin-top:20px;"><span>PyTorch</span><span>CoAtNet</span><span>Semi-Supervised Learning</span><span>Computer Vision</span></div>
+
+        <div class="report-actions">
+          <a class="btn" href="https://github.com/rakan416/traditional-food-classification" target="_blank" rel="noreferrer noopener">Lihat Source Code di GitHub ↗</a>
+          <a class="btn ghost" href="https://huggingface.co/rakan416/CoAtNet-2-traditional-food-classification" target="_blank" rel="noreferrer noopener">Live Demo ↗</a>
+          <a class="btn ghost" href="../../projects/index.html">← Semua Proyek</a>
+        </div>
+
+        
+          <div class="metrics-grid">
+            <div class="metric-box"><span>Kaggle Rank</span><strong>#4 ACTION 2025</strong></div><div class="metric-box"><span>Leaderboard</span><strong>96.3%</strong></div><div class="metric-box"><span>Val Accuracy</span><strong>91.0%</strong></div><div class="metric-box"><span>Labeled Data</span><strong>4.012 Citra</strong></div>
+          </div>
+        
+      </div>
+    </div>
+
+    <section class="report-section">
+      <div class="wrap">
+        
+          <details class="toc-mobile">
+            <summary>Daftar Isi Laporan (6)</summary>
+            <ul class="toc-list"><li class="level-2"><a href="#1-masalah-distribusi-dataset">1. Masalah &amp; Distribusi Dataset</a></li><li class="level-2"><a href="#2-arsitektur-pipeline-label-discovery">2. Arsitektur &amp; Pipeline Label Discovery</a></li><li class="level-3"><a href="#formulasi-pseudo-labeling-optimasi">Formulasi Pseudo-Labeling &amp; Optimasi</a></li><li class="level-2"><a href="#3-perbandingan-iterasi-semi-supervised-learning">3. Perbandingan Iterasi Semi-Supervised Learning</a></li><li class="level-2"><a href="#4-evaluasi-full-fine-tuning-401-citra-validasi">4. Evaluasi Full Fine-Tuning (401 Citra Validasi)</a></li><li class="level-3"><a href="#ringkasan-classification-report-401-sampel-validasi">Ringkasan Classification Report (401 Sampel Validasi)</a></li></ul>
+          </details>
+        
+
+        <div class="report-layout">
+          <article class="prose">
+            <h1 id="indonesian-traditional-food-classification-action-2025" tabindex="-1">Indonesian Traditional Food Classification (ACTION 2025)</h1>
+<p>Proyek ini dikembangkan bersama tim <strong>Musang Unesa</strong> (<em>Rakan Refaya Dewangga, Moch. Faiz Febriawan, dan M. Raihan Firdaus</em>) untuk kompetisi <strong>ACTION 2025</strong> yang diselenggarakan oleh HIMA Sains Data Universitas Negeri Surabaya (UNESA). Solusi yang kami bangun berhasil meraih <strong>Peringkat 4 Leaderboard Kaggle</strong> dengan skor akurasi <strong>96,3%</strong> (<code>0.96275</code>).</p>
+<ul>
+<li><strong>Dokumentasi Riset:</strong> <a href="https://docs.google.com/document/d/e/2PACX-1vRuRj6cBdhlLDXSsO8KkUeWRTAhbKZzCmqPU_dneZwfH2Tn7BX1uQouWTsubA0GCr5pL4Vk5oft0iaa/pub" target="_blank" rel="noreferrer noopener">Makalah ACTION 2025 (Google Docs)</a></li>
+<li><strong>Model Checkpoint:</strong> <a href="https://huggingface.co/rakan416/CoAtNet-2-traditional-food-classification" target="_blank" rel="noreferrer noopener">rakan416/CoAtNet-2-traditional-food-classification (HuggingFace)</a></li>
+</ul>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><div class="callout-body"><p>Tantangan utama kompetisi ini adalah seluruh <strong>4.257 citra latih</strong> diberikan dalam kondisi <strong>tidak berlabel (<em>unlabeled</em>)</strong>, sementara evaluasi dilakukan terhadap <strong>2.057 citra uji</strong> pada 15 kategori kuliner tradisional Indonesia.</p>
+</div></div>
+<h2 id="1-masalah-distribusi-dataset" tabindex="-1">1. Masalah &amp; Distribusi Dataset</h2>
+<p>Untuk mengubah kumpulan citra mentah yang tidak terstandarisasi menjadi model klasifikasi yang andal, kami terlebih dahulu melakukan anotasi manual awal pada <strong>461 citra</strong> sebagai <em>seed dataset</em> (<code>415</code> latih / <code>46</code> validasi), sebelum memperluas label secara bertahap menggunakan pendekatan <em>Semi-Supervised Learning</em>.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><button type="button" class="copy-code-btn" data-copy-code>Copy</button></div><pre><code class="hljs">ID2LABEL = {
+    <span class="hljs-number">0</span>: <span class="hljs-string">&quot;Ayam Bakar&quot;</span>,
+    <span class="hljs-number">1</span>: <span class="hljs-string">&quot;Ayam Betutu&quot;</span>,
+    <span class="hljs-number">2</span>: <span class="hljs-string">&quot;Ayam Goreng&quot;</span>,
+    <span class="hljs-number">3</span>: <span class="hljs-string">&quot;Ayam Pop&quot;</span>,
+    <span class="hljs-number">4</span>: <span class="hljs-string">&quot;Bakso&quot;</span>,
+    <span class="hljs-number">5</span>: <span class="hljs-string">&quot;Coto Makassar&quot;</span>,
+    <span class="hljs-number">6</span>: <span class="hljs-string">&quot;Gado Gado&quot;</span>,
+    <span class="hljs-number">7</span>: <span class="hljs-string">&quot;Gudeg&quot;</span>,
+    <span class="hljs-number">8</span>: <span class="hljs-string">&quot;Nasi Goreng&quot;</span>,
+    <span class="hljs-number">9</span>: <span class="hljs-string">&quot;Pempek&quot;</span>,
+    <span class="hljs-number">10</span>: <span class="hljs-string">&quot;Rawon&quot;</span>,
+    <span class="hljs-number">11</span>: <span class="hljs-string">&quot;Rendang&quot;</span>,
+    <span class="hljs-number">12</span>: <span class="hljs-string">&quot;Sate Madura&quot;</span>,
+    <span class="hljs-number">13</span>: <span class="hljs-string">&quot;Sate Padang&quot;</span>,
+    <span class="hljs-number">14</span>: <span class="hljs-string">&quot;Soto&quot;</span>
+}
+</code></pre></div>
+<h2 id="2-arsitektur-pipeline-label-discovery" tabindex="-1">2. Arsitektur &amp; Pipeline Label Discovery</h2>
+<p>Kami menggunakan arsitektur hibrida <strong><code>CoAtNet-2-rw-224</code></strong> (<code>85M</code> parameter) yang menggabungkan kemampuan ekstraksi fitur lokal <em>Convolutional Neural Network</em> (MBConv) dengan konteks global mekanisme <em>Self-Attention</em> (Transformer).</p>
+<figure class="report-visual report-mermaid-wrap"><pre class="mermaid">flowchart LR
+  A[&quot;461 Citra Seed Manual&quot;] --&gt; B[&quot;Transfer Learning CoAtNet-2&quot;]
+  B --&gt; C[&quot;Inferensi pada Data Unlabeled&quot;]
+  C --&gt; D{&quot;Confidence &gt;= 95%&quot;}
+  D --&gt;|&quot;Lolos Seleksi&quot;| E[&quot;Human-in-the-Loop Cleansing&quot;]
+  D --&gt;|&quot;Belum Yakin&quot;| C
+  E --&gt;|&quot;Ulangi 7 Iterasi&quot;| B
+  E --&gt;|&quot;Iterasi 7: 4.012 Citra&quot;| F[&quot;Full Parameter Fine-Tuning 30 Epoch&quot;]</pre></figure>
+<h3 id="formulasi-pseudo-labeling-optimasi" tabindex="-1">Formulasi Pseudo-Labeling &amp; Optimasi</h3>
+<p>Pada setiap iterasi pelabelan semi-otomatis, sampel tak berlabel <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>u</mi></msub></mrow><annotation encoding="application/x-tex">x_u</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">u</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> hanya diterima ke himpunan latih berikutnya jika probabilitas kelas tertingginya melampaui ambang batas kepercayaan <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mn>0.95</mn></mrow><annotation encoding="application/x-tex">\tau = 0.95</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.95</span></span></span></span>:</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>u</mi></msub><mo>=</mo><mi>arg</mi><mo>⁡</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>c</mi><mo>∈</mo><mo stretchy="false">{</mo><mn>0</mn><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mn>14</mn><mo stretchy="false">}</mo></mrow></munder><msub><mi>P</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>y</mi><mo>=</mo><mi>c</mi><mo>∣</mo><msub><mi>x</mi><mi>u</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><mtext>terima jika </mtext><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>c</mi></munder><msub><mi>P</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>y</mi><mo>=</mo><mi>c</mi><mo>∣</mo><msub><mi>x</mi><mi>u</mi></msub><mo stretchy="false">)</mo><mo>≥</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">\hat{y}_u = \arg\max_{c \in \{0,\dots,14\}} P_\theta(y = c \mid x_u), \quad \text{terima jika } \max_c P_\theta(y = c \mid x_u) \ge \tau</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">u</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.716em;vertical-align:-0.966em;"></span><span class="mop">ar<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.4306em;"><span style="top:-2.309em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mrel mtight">∈</span><span class="mopen mtight">{</span><span class="mord mtight">0</span><span class="mpunct mtight">,</span><span class="minner mtight">…</span><span class="mpunct mtight">,</span><span class="mord mtight">14</span><span class="mclose mtight">}</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">max</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.966em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.45em;vertical-align:-0.7em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">u</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">terima jika </span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.4306em;"><span style="top:-2.4em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">max</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">u</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span></span></span></span></span></div>
+<p>Pelatihan kemudian meminimalkan <em>Multi-Class Cross-Entropy Loss</em> terhadap seluruh 15 kelas kuliner:</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mtext>CE</mtext></msub><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><munderover><mo>∑</mo><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow><mn>14</mn></munderover><msub><mi>y</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>c</mi></mrow></msub><mi>log</mi><mo>⁡</mo><msub><mi>P</mi><mi>θ</mi></msub><mo stretchy="false">(</mo><mi>y</mi><mo>=</mo><mi>c</mi><mo>∣</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{L}_{\text{CE}} = -\frac{1}{N} \sum_{i=1}^{N} \sum_{c=0}^{14} y_{i,c} \log P_\theta(y = c \mid x_i)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathcal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">CE</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.106em;vertical-align:-1.2777em;"></span><span class="mord">−</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8011em;"><span style="top:-1.8829em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mrel mtight">=</span><span class="mord mtight">0</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">14</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2671em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">θ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></div>
+<h2 id="3-perbandingan-iterasi-semi-supervised-learning" tabindex="-1">3. Perbandingan Iterasi Semi-Supervised Learning</h2>
+<p>Berdasarkan evaluasi pada makalah ACTION 2025, proses <strong>7 iterasi Label Discovery</strong> berhasil memperluas data berlabel dari <strong>461</strong> menjadi <strong>4.012 citra</strong> dan meningkatkan akurasi evaluasi secara konsisten di tiga arsitektur pembanding (<code>MobileNetV3L</code>, <code>CoAtNet-2-rw</code>, dan <code>CoAtNet-3-rw</code>).</p>
+<figure class="report-visual report-chart-wrap"><div class="chart-canvas-box" style="height:360px"><canvas class="report-chart" data-chart-b64="eyJ0eXBlIjoibGluZSIsImRhdGEiOnsibGFiZWxzIjpbIkl0ZXIgMSAoNDYxKSIsIkl0ZXIgMiAoMTM5OSkiLCJJdGVyIDMgKDIwNjEpIiwiSXRlciA0ICgyNTQyKSIsIkl0ZXIgNSAoMzAxNCkiLCJJdGVyIDYgKDM2ODUpIiwiSXRlciA3ICg0MDEyKSJdLCJkYXRhc2V0cyI6W3sibGFiZWwiOiJDb0F0TmV0LTItcncgKDg1TSkiLCJkYXRhIjpbNzQuNiw3OCw4NS4zLDg4LjIsOTMuMyw5NC42LDk3LjNdLCJib3JkZXJDb2xvciI6IiNmNGY0ZjQiLCJiYWNrZ3JvdW5kQ29sb3IiOiJyZ2JhKDI0NCwyNDQsMjQ0LDAuMTIpIiwiYm9yZGVyV2lkdGgiOjIuNSwidGVuc2lvbiI6MC4yOCwicG9pbnRSYWRpdXMiOjR9LHsibGFiZWwiOiJDb0F0TmV0LTMtcncgKDE4MU0pIiwiZGF0YSI6WzY4LjIsNzMuMiw4OC4xLDkwLjcsOTMuOSw5NS4xLDk3LjddLCJib3JkZXJDb2xvciI6IiM5ZDlkOWQiLCJiYWNrZ3JvdW5kQ29sb3IiOiJyZ2JhKDE1NywxNTcsMTU3LDAuMDgpIiwiYm9yZGVyRGFzaCI6WzYsNF0sImJvcmRlcldpZHRoIjoyLCJ0ZW5zaW9uIjowLjI4LCJwb2ludFJhZGl1cyI6M30seyJsYWJlbCI6Ik1vYmlsZU5ldFYzTCAoNS40TSkiLCJkYXRhIjpbNDMuMSw1NS40LDYxLjEsNzQuMiw3OC4yLDc5LDgyLjddLCJib3JkZXJDb2xvciI6IiM1ZjVmNWYiLCJiYWNrZ3JvdW5kQ29sb3IiOiJyZ2JhKDk1LDk1LDk1LDAuMDgpIiwiYm9yZGVyRGFzaCI6WzIsM10sImJvcmRlcldpZHRoIjoxLjgsInRlbnNpb24iOjAuMjgsInBvaW50UmFkaXVzIjozfV19LCJvcHRpb25zIjp7InJlc3BvbnNpdmUiOnRydWUsIm1haW50YWluQXNwZWN0UmF0aW8iOmZhbHNlLCJwbHVnaW5zIjp7ImxlZ2VuZCI6eyJsYWJlbHMiOnsiY29sb3IiOiIjZDRkNGQ0In19fSwic2NhbGVzIjp7IngiOnsidGlja3MiOnsiY29sb3IiOiIjYThhOGE4In0sImdyaWQiOnsiY29sb3IiOiIjMjYyNjI2In19LCJ5Ijp7Im1pbiI6MzUsIm1heCI6MTAwLCJ0aWNrcyI6eyJjb2xvciI6IiNhOGE4YTgifSwiZ3JpZCI6eyJjb2xvciI6IiMyNjI2MjYifX19fX0="></canvas></div><figcaption>Perbandingan akurasi evaluasi (%) selama 7 iterasi Semi-Supervised Learning (461 → 4.012 citra berlabel).</figcaption></figure>
+<div class="callout callout-tip"><div class="callout-title">TIP</div><div class="callout-body"><p><strong>Trade-off Efisiensi Arsitektur:</strong> Pada iterasi ke-7, <code>CoAtNet-3-rw</code> (<code>181M</code> parameter) memang mencapai <code>97,7%</code> (+0,4% dibanding <code>CoAtNet-2-rw</code> sebesar <code>97,3%</code>), namun ukurannya lebih dari <strong>2× lipat</strong> lebih besar. Karena itu kami memilih <code>CoAtNet-2-rw-224</code> (<code>85M</code>) sebagai model utama.</p>
+</div></div>
+<h2 id="4-evaluasi-full-fine-tuning-401-citra-validasi" tabindex="-1">4. Evaluasi Full Fine-Tuning (401 Citra Validasi)</h2>
+<p>Setelah 7 iterasi <em>pseudo-labeling</em>, dataset akhir terbagi menjadi <strong>3.610 citra latih</strong> dan <strong>401 citra validasi</strong>. Tahap pelatihan dilakukan lewat <em>head transfer learning</em> selama 15 epoch (best val acc <code>87,03%</code>), lalu dilanjutkan <em>full parameter fine-tuning</em> selama 30 epoch hingga mencapai akurasi validasi global <strong>91%</strong> (<code>macro avg F1 = 0.91</code>) serta <strong>96,3%</strong> pada <em>leaderboard</em> Kaggle.</p>
+<figure class="report-visual report-plotly-wrap"><div class="report-plotly" style="height:440px" data-plotly-b64="eyJkYXRhIjpbeyJ0eXBlIjoiYmFyIiwib3JpZW50YXRpb24iOiJoIiwieSI6WyJBeWFtIEdvcmVuZyIsIkF5YW0gQmFrYXIiLCJSYXdvbiIsIlNvdG8iLCJBeWFtIEJldHV0dSIsIkd1ZGVnIiwiU2F0ZSBNYWR1cmEiLCJDb3RvIE1ha2Fzc2FyIiwiUmVuZGFuZyIsIlNhdGUgUGFkYW5nIiwiR2FkbyBHYWRvIiwiTmFzaSBHb3JlbmciLCJBeWFtIFBvcCIsIkJha3NvIiwiUGVtcGVrIl0sIngiOlswLjgsMC44MSwwLjg2LDAuODYsMC44NywwLjg4LDAuOTEsMC45MiwwLjkyLDAuOTIsMC45NCwwLjk1LDAuOTgsMSwxXSwibWFya2VyIjp7ImNvbG9yIjoiI2U1ZTVlNSJ9LCJ0ZXh0IjpbIjAuODAiLCIwLjgxIiwiMC44NiIsIjAuODYiLCIwLjg3IiwiMC44OCIsIjAuOTEiLCIwLjkyIiwiMC45MiIsIjAuOTIiLCIwLjk0IiwiMC45NSIsIjAuOTgiLCIxLjAwIiwiMS4wMCJdLCJ0ZXh0cG9zaXRpb24iOiJvdXRzaWRlIn1dLCJsYXlvdXQiOnsicGFwZXJfYmdjb2xvciI6InRyYW5zcGFyZW50IiwicGxvdF9iZ2NvbG9yIjoidHJhbnNwYXJlbnQiLCJmb250Ijp7ImNvbG9yIjoiI2NjY2NjYyIsInNpemUiOjExfSwibWFyZ2luIjp7ImwiOjEyMCwiciI6NDgsInQiOjIwLCJiIjo0MH0sInhheGlzIjp7InRpdGxlIjoiRjEtU2NvcmUiLCJyYW5nZSI6WzAuNywxLjA4XSwiZ3JpZGNvbG9yIjoiIzI2MjYyNiIsInplcm9saW5lY29sb3IiOiIjMzMzMzMzIn0sInlheGlzIjp7ImdyaWRjb2xvciI6IiMxZTFlMWUifX0sImNvbmZpZyI6e319"></div><figcaption>Performa F1-Score per kategori makanan pada 401 citra validasi (Finte_Tuning_Model.ipynb).</figcaption></figure>
+<h3 id="ringkasan-classification-report-401-sampel-validasi" tabindex="-1">Ringkasan Classification Report (401 Sampel Validasi)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Kelas Makanan</th>
+<th style="text-align:center">Precision</th>
+<th style="text-align:center">Recall</th>
+<th style="text-align:center">F1-Score</th>
+<th style="text-align:center">Support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Ayam Bakar</strong></td>
+<td style="text-align:center">0.88</td>
+<td style="text-align:center">0.74</td>
+<td style="text-align:center">0.81</td>
+<td style="text-align:center">31</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Ayam Betutu</strong></td>
+<td style="text-align:center">0.92</td>
+<td style="text-align:center">0.82</td>
+<td style="text-align:center">0.87</td>
+<td style="text-align:center">28</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Ayam Goreng</strong></td>
+<td style="text-align:center">0.74</td>
+<td style="text-align:center">0.87</td>
+<td style="text-align:center">0.80</td>
+<td style="text-align:center">30</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Ayam Pop</strong></td>
+<td style="text-align:center">1.00</td>
+<td style="text-align:center">0.96</td>
+<td style="text-align:center">0.98</td>
+<td style="text-align:center">23</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Bakso</strong></td>
+<td style="text-align:center">1.00</td>
+<td style="text-align:center">1.00</td>
+<td style="text-align:center">1.00</td>
+<td style="text-align:center">22</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Coto Makassar</strong></td>
+<td style="text-align:center">0.91</td>
+<td style="text-align:center">0.94</td>
+<td style="text-align:center">0.92</td>
+<td style="text-align:center">31</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Gado Gado</strong></td>
+<td style="text-align:center">0.94</td>
+<td style="text-align:center">0.94</td>
+<td style="text-align:center">0.94</td>
+<td style="text-align:center">32</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Gudeg</strong></td>
+<td style="text-align:center">0.88</td>
+<td style="text-align:center">0.88</td>
+<td style="text-align:center">0.88</td>
+<td style="text-align:center">26</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Nasi Goreng</strong></td>
+<td style="text-align:center">0.97</td>
+<td style="text-align:center">0.93</td>
+<td style="text-align:center">0.95</td>
+<td style="text-align:center">30</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Pempek</strong></td>
+<td style="text-align:center">1.00</td>
+<td style="text-align:center">1.00</td>
+<td style="text-align:center">1.00</td>
+<td style="text-align:center">22</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Rawon</strong></td>
+<td style="text-align:center">0.88</td>
+<td style="text-align:center">0.84</td>
+<td style="text-align:center">0.86</td>
+<td style="text-align:center">25</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Rendang</strong></td>
+<td style="text-align:center">0.89</td>
+<td style="text-align:center">0.96</td>
+<td style="text-align:center">0.92</td>
+<td style="text-align:center">25</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Sate Madura</strong></td>
+<td style="text-align:center">0.91</td>
+<td style="text-align:center">0.91</td>
+<td style="text-align:center">0.91</td>
+<td style="text-align:center">33</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Sate Padang</strong></td>
+<td style="text-align:center">0.90</td>
+<td style="text-align:center">0.93</td>
+<td style="text-align:center">0.92</td>
+<td style="text-align:center">30</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Soto</strong></td>
+<td style="text-align:center">0.80</td>
+<td style="text-align:center">0.92</td>
+<td style="text-align:center">0.86</td>
+<td style="text-align:center">13</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Macro / Weighted Avg</strong></td>
+<td style="text-align:center"><strong>0.91</strong></td>
+<td style="text-align:center"><strong>0.91</strong></td>
+<td style="text-align:center"><strong>0.91</strong></td>
+<td style="text-align:center"><strong>401</strong></td>
+</tr>
+</tbody>
+</table></div>
+
+          </article>
+
+          
+            <aside class="toc-sidebar" aria-label="Daftar Isi">
+              <div class="toc-title">Daftar Isi</div>
+              <ul class="toc-list"><li class="level-2"><a href="#1-masalah-distribusi-dataset">1. Masalah &amp; Distribusi Dataset</a></li><li class="level-2"><a href="#2-arsitektur-pipeline-label-discovery">2. Arsitektur &amp; Pipeline Label Discovery</a></li><li class="level-3"><a href="#formulasi-pseudo-labeling-optimasi">Formulasi Pseudo-Labeling &amp; Optimasi</a></li><li class="level-2"><a href="#3-perbandingan-iterasi-semi-supervised-learning">3. Perbandingan Iterasi Semi-Supervised Learning</a></li><li class="level-2"><a href="#4-evaluasi-full-fine-tuning-401-citra-validasi">4. Evaluasi Full Fine-Tuning (401 Citra Validasi)</a></li><li class="level-3"><a href="#ringkasan-classification-report-401-sampel-validasi">Ringkasan Classification Report (401 Sampel Validasi)</a></li></ul>
+            </aside>
+          
+        </div>
+
+        <nav class="report-pager" aria-label="Navigasi proyek">
+          <div></div>
+          
+            <a class="pager-card next" href="../../projects/ner-for-fraud-identification/index.html">
+              <span>Proyek Berikutnya →</span>
+              <strong>NER for Fraud Identification</strong>
+            </a>
+          
+        </nav>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Rakan Refaya Dewangga</span>
+      <span>-</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="../../assets/vendor/chartjs/chart.umd.min.js"></script>
+  <script src="../../assets/vendor/plotly/plotly.min.js"></script>
+  <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Implementasi from-scratch GLVQ, MLP-Backpropagation, dan SVM-SMO untuk klasifikasi tingkat kantuk berbasis fitur kedipan mata (UTA-RLDD) serta ekstraksi Eye Aspect Ratio real-time memakai MediaPipe." />
+  <title>Early Drowsiness Detection — Rakan Refaya Dewangga — Portfolio</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css" />
+</head>
+<body id="top">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../index.html">RRD<span>.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../../index.html#about">Tentang</a><a href="../../index.html#skills">Keahlian</a><a href="../../index.html#work">Proyek</a><a href="../../index.html#experience">Pengalaman</a><a href="../../index.html#contact">Kontak</a>
+        <a href="../../projects/index.html" class="active">Semua Proyek</a>
+      </nav>
+      <button class="menu" id="menuBtn" type="button" aria-label="Buka navigasi" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    
+    <div class="page-header">
+      <div class="wrap">
+        <div class="breadcrumb">
+          <a href="../../index.html">Beranda</a>
+          <span>/</span>
+          <a href="../../projects/index.html">Proyek</a>
+          <span>/</span>
+          <span>Early Drowsiness Detection</span>
+        </div>
+
+        <div class="report-meta-row">
+          <span>PROJECT 03</span>
+          <span>·</span>
+          <span>MACHINE LEARNING / CV</span>
+          <span>·</span><span>2025-12</span>
+          <span>·</span>
+          <span>3 min read</span>
+          <span>·</span><span class="oss-pill">Open Source</span>
+        </div>
+
+        <h1 class="page-title">Early Drowsiness Detection<span style="color:#777777">.</span></h1>
+        <p class="page-lead">Implementasi from-scratch GLVQ, MLP-Backpropagation, dan SVM-SMO untuk klasifikasi tingkat kantuk berbasis fitur kedipan mata (UTA-RLDD) serta ekstraksi Eye Aspect Ratio real-time memakai MediaPipe.</p>
+
+        <div class="tags" style="margin-top:20px;"><span>MLP From-Scratch</span><span>MediaPipe</span><span>OpenCV</span><span>UTA-RLDD</span></div>
+
+        <div class="report-actions">
+          <a class="btn" href="https://github.com/rakan416/early-drowsiness-detection" target="_blank" rel="noreferrer noopener">Lihat Source Code di GitHub ↗</a>
+          
+          <a class="btn ghost" href="../../projects/index.html">← Semua Proyek</a>
+        </div>
+
+        
+          <div class="metrics-grid">
+            <div class="metric-box"><span>Best Fitness</span><strong>72.34%</strong></div><div class="metric-box"><span>Algoritma</span><strong>GLVQ · MLP · SVM</strong></div><div class="metric-box"><span>Sequence</span><strong>30 × 4 Fitur</strong></div><div class="metric-box"><span>Landmark</span><strong>MediaPipe EAR</strong></div>
+          </div>
+        
+      </div>
+    </div>
+
+    <section class="report-section">
+      <div class="wrap">
+        
+          <details class="toc-mobile">
+            <summary>Daftar Isi Laporan (4)</summary>
+            <ul class="toc-list"><li class="level-2"><a href="#1-eksplorasi-fitur-3-skenario-data">1. Eksplorasi Fitur &amp; 3 Skenario Data</a></li><li class="level-2"><a href="#2-pipeline-ekstraksi-kedipan-real-time-mediapipe-ear">2. Pipeline Ekstraksi Kedipan Real-Time (MediaPipe + EAR)</a></li><li class="level-2"><a href="#3-perbandingan-performa-model-from-scratch">3. Perbandingan Performa Model (From Scratch)</a></li><li class="level-3"><a href="#contoh-penggunaan-model-terlatih">Contoh Penggunaan Model Terlatih</a></li></ul>
+          </details>
+        
+
+        <div class="report-layout">
+          <article class="prose">
+            <h1 id="early-drowsiness-detection-eye-blink-analysis" tabindex="-1">Early Drowsiness Detection: Eye Blink Analysis</h1>
+<p>Proyek ini merupakan implementasi sistem deteksi dini tingkat kantuk berdasarkan dinamika kedipan mata, disusun sebagai tugas akhir mata kuliah <em>Pembelajaran Mesin Dasar</em> bersama <strong>Moch. Faiz Febriawan</strong> dan <strong>Dafinna Artha Kirana</strong>. Fokus utama proyek ini adalah membangun algoritma <strong>GLVQ</strong>, <strong>MLP-Backpropagation</strong>, dan <strong>SVM-SMO</strong> secara <strong>from scratch</strong> tanpa bergantung pada fungsi klasifikasi instan <em>library</em> tingkat tinggi.</p>
+<ul>
+<li><strong>Dataset Referensi:</strong> <a href="https://github.com/rezaghoddoosian/Early-Drowsiness-Detection" target="_blank" rel="noreferrer noopener">UTA-RLDD Blink Extraction</a> (<em>Ghoddoosian et al., Apr 2019</em> — DOI: <code>10.48550/arXiv.1904.07312</code>)</li>
+</ul>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><div class="callout-body"><p>Setiap sampel latih berstruktur tensor <code>30 × 4</code> yang merepresentasikan 30 peristiwa kedipan berurutan dengan 4 fitur kinematik: <strong>Frekuensi</strong>, <strong>Amplitudo</strong>, <strong>Durasi</strong>, dan <strong>Velocity</strong>.</p>
+</div></div>
+<h2 id="1-eksplorasi-fitur-3-skenario-data" tabindex="-1">1. Eksplorasi Fitur &amp; 3 Skenario Data</h2>
+<p>Analisis distribusi pada kelas <strong>Alert (0)</strong>, <strong>Low-Vigilant (1)</strong>, dan <strong>Drowsy (2)</strong> menunjukkan pergeseran statistik yang nyata, khususnya pada meningkatnya mean <strong>Durasi kedipan</strong> dari <code>0.04</code> (<em>Alert</em>) menjadi <code>0.46</code> (<em>Low-Vigilant</em>) hingga <code>1.11</code> (<em>Drowsy</em>) serta menurunnya <strong>Velocity</strong> dari <code>0.17</code> ke <code>-0.39</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Fitur Kedipan</th>
+<th style="text-align:center">Alert (Mean ± Std)</th>
+<th style="text-align:center">Low-Vigilant (Mean ± Std)</th>
+<th style="text-align:center">Drowsy (Mean ± Std)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Frekuensi (<code>Col 0</code>)</strong></td>
+<td style="text-align:center"><code>-1.84 ± 10.16</code></td>
+<td style="text-align:center"><code>28.01 ± 53.11</code></td>
+<td style="text-align:center"><code>23.45 ± 43.94</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Amplitudo (<code>Col 1</code>)</strong></td>
+<td style="text-align:center"><code>0.16 ± 1.11</code></td>
+<td style="text-align:center"><code>0.11 ± 1.69</code></td>
+<td style="text-align:center"><code>-0.31 ± 1.65</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Durasi (<code>Col 2</code>)</strong></td>
+<td style="text-align:center"><code>0.04 ± 1.15</code></td>
+<td style="text-align:center"><code>0.46 ± 2.41</code></td>
+<td style="text-align:center"><code>1.11 ± 5.11</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Velocity (<code>Col 3</code>)</strong></td>
+<td style="text-align:center"><code>0.17 ± 1.09</code></td>
+<td style="text-align:center"><code>0.01 ± 1.64</code></td>
+<td style="text-align:center"><code>-0.39 ± 1.66</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Dari temuan tersebut kami menguji tiga skenario representasi data:</p>
+<ol>
+<li><strong>SC 1 (Base Model):</strong> Memakai matriks <code>30 × 4</code> penuh yang di-<em>flatten</em> (<code>120</code> fitur).</li>
+<li><strong>SC 2 (Mean Model):</strong> Mengambil nilai rata-rata per fitur dari jendela 30 kedipan (<code>4</code> fitur agregat).</li>
+<li><strong>SC 3 (Clean Per-Blink):</strong> Memisahkan menjadi satu kedipan tunggal dan membersihkan <em>outlier</em> per kelas.</li>
+</ol>
+<h2 id="2-pipeline-ekstraksi-kedipan-real-time-mediapipe-ear" tabindex="-1">2. Pipeline Ekstraksi Kedipan Real-Time (MediaPipe + EAR)</h2>
+<p>Untuk menghubungkan model klasik terlatih dengan aliran video kamera langsung, kami membangun modul ekstraksi <strong>8 landmark mata</strong> berbasis <strong>MediaPipe</strong> dan menghitung rasio pembukaan mata (<em>Eye Aspect Ratio</em> / <strong>EAR</strong>) pada jendela geser 13 frame.</p>
+<figure class="report-visual report-mermaid-wrap"><pre class="mermaid">flowchart LR
+  A[&quot;Input Video Kamera&quot;] --&gt; B[&quot;MediaPipe Face Landmarks&quot;]
+  B --&gt; C[&quot;Hitung Eye Aspect Ratio (EAR)&quot;]
+  C --&gt; D[&quot;Windowing 13 Frame (Min di Index 7 &lt; 0.2)&quot;]
+  D --&gt; E[&quot;Ekstrak Freq, Amp, Dur, Velocity&quot;]
+  E --&gt; F[&quot;Klasifikasi MLP-Backpropagation&quot;]</pre></figure>
+<p>Secara konseptual, <em>Eye Aspect Ratio</em> membandingkan jarak vertikal kelopak mata terhadap lebar horizontal mata <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>…</mo><msub><mi>p</mi><mn>6</mn></msub></mrow><annotation encoding="application/x-tex">p_1 \dots p_6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, sedangkan pembaruan bobot pada <em>MLP-Backpropagation</em> (1 <em>hidden layer</em> + aktivasi <em>Sigmoid</em>) mengikuti aturan turunan berantai:</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>EAR</mtext><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∥</mi><msub><mi>p</mi><mn>2</mn></msub><mo>−</mo><msub><mi>p</mi><mn>6</mn></msub><mi mathvariant="normal">∥</mi><mo>+</mo><mi mathvariant="normal">∥</mi><msub><mi>p</mi><mn>3</mn></msub><mo>−</mo><msub><mi>p</mi><mn>5</mn></msub><mi mathvariant="normal">∥</mi></mrow><mrow><mn>2</mn><mtext> </mtext><mi mathvariant="normal">∥</mi><msub><mi>p</mi><mn>1</mn></msub><mo>−</mo><msub><mi>p</mi><mn>4</mn></msub><mi mathvariant="normal">∥</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><mi>σ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>w</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>w</mi><mi>t</mi></msub><mo>−</mo><mi>η</mi><msub><mi mathvariant="normal">∇</mi><mi>w</mi></msub><mi mathvariant="script">L</mi></mrow><annotation encoding="application/x-tex">\text{EAR} = \frac{\|p_2 - p_6\| + \|p_3 - p_5\|}{2\,\|p_1 - p_4\|}, \qquad \sigma(z) = \frac{1}{1 + e^{-z}}, \qquad w_{t+1} = w_t - \eta \nabla_{w} \mathcal{L}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">EAR</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∥</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∥</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∥</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∥</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">∥</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∥</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0908em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6973em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight" style="margin-right:0.044em;">z</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="mord"><span class="mord">∇</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathcal">L</span></span></span></span></span></div>
+<h2 id="3-perbandingan-performa-model-from-scratch" tabindex="-1">3. Perbandingan Performa Model (From Scratch)</h2>
+<p>Evaluasi dilakukan pada <strong>27.635 sampel validasi/uji</strong> (<code>5.236</code> kelas 0, <code>11.274</code> kelas 1, dan <code>11.125</code> kelas 2). Pendekatan <strong>SC 2 (Mean Model)</strong> dengan <strong>MLP-Backpropagation</strong> menunjukkan konvergensi terbaik dibandingkan GLVQ dan SVM-SMO One-vs-One, dan setelah <em>tuning</em> lanjutan mencapai <em>best epoch fitness</em> hingga <strong>72,34%</strong>.</p>
+<figure class="report-visual report-chart-wrap"><div class="chart-canvas-box" style="height:340px"><canvas class="report-chart" data-chart-b64="eyJ0eXBlIjoiYmFyIiwiZGF0YSI6eyJsYWJlbHMiOlsiR0xWUSAoU0MyIE1lYW4pIiwiR0xWUSAoU0MxIEJhc2UpIiwiU1ZNLVNNTyBPdk8gKFNDMSkiLCJNTFAtQlAgKFNDMSBCYXNlKSIsIk1MUC1CUCAoU0MyIE1lYW4gSW5pdCkiLCJNTFAtQlAgKFNDMiBUdW5lZCAjMSkiLCJNTFAtQlAgKFNDMiBUdW5lZCAjMikiXSwiZGF0YXNldHMiOlt7ImxhYmVsIjoiQWt1cmFzaSAvIEZpdG5lc3MgKCUpIiwiZGF0YSI6WzQ1LDUyLDU0LDU5LDYzLjQ4LDcwLjgyLDcyLjM0XSwiYmFja2dyb3VuZENvbG9yIjpbIiM0YTRhNGEiLCIjNWU1ZTVlIiwiIzczNzM3MyIsIiM4YThhOGEiLCIjYThhOGE4IiwiI2NjY2NjYyIsIiNmMmYyZjIiXX1dfSwib3B0aW9ucyI6eyJyZXNwb25zaXZlIjp0cnVlLCJtYWludGFpbkFzcGVjdFJhdGlvIjpmYWxzZSwicGx1Z2lucyI6eyJsZWdlbmQiOnsiZGlzcGxheSI6ZmFsc2V9fSwic2NhbGVzIjp7IngiOnsidGlja3MiOnsiY29sb3IiOiIjYThhOGE4In0sImdyaWQiOnsiY29sb3IiOiIjMjQyNDI0In19LCJ5Ijp7Im1pbiI6MzAsIm1heCI6ODUsInRpY2tzIjp7ImNvbG9yIjoiI2E4YThhOCJ9LCJncmlkIjp7ImNvbG9yIjoiIzI0MjQyNCJ9fX19fQ=="></canvas></div><figcaption>Perbandingan akurasi / best fitness (%) antar algoritma from-scratch dan skenario preprocessing (Full_Process.ipynb).</figcaption></figure>
+<h3 id="contoh-penggunaan-model-terlatih" tabindex="-1">Contoh Penggunaan Model Terlatih</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><button type="button" class="copy-code-btn" data-copy-code>Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">import</span> pickle
+<span class="hljs-comment"># Class implementasi from-scratch wajib di-import sebelum memuat pickle</span>
+<span class="hljs-keyword">from</span> model_code.mlp_backpropagation <span class="hljs-keyword">import</span> ML_Backpropagation
+
+<span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-string">&quot;model/Mean_bp_20.pickle&quot;</span>, <span class="hljs-string">&quot;rb&quot;</span>) <span class="hljs-keyword">as</span> f:
+    model = pickle.load(f)
+</code></pre></div>
+<div class="callout callout-warning"><div class="callout-title">WARNING</div><div class="callout-body"><p>Ekstraksi kedipan berbasis <em>threshold</em> statis (<code>EAR &lt; 0.2</code>) relatif sensitif terhadap variasi bentuk anatomi wajah pengguna yang berbeda, sehingga pada pengembangan selanjutnya dapat diganti dengan kalibrasi adaptif atau detektor kedipan berbasis <em>SVM/blink-retrieval</em> seperti pada paper referensi UTA-RLDD.</p>
+</div></div>
+
+          </article>
+
+          
+            <aside class="toc-sidebar" aria-label="Daftar Isi">
+              <div class="toc-title">Daftar Isi</div>
+              <ul class="toc-list"><li class="level-2"><a href="#1-eksplorasi-fitur-3-skenario-data">1. Eksplorasi Fitur &amp; 3 Skenario Data</a></li><li class="level-2"><a href="#2-pipeline-ekstraksi-kedipan-real-time-mediapipe-ear">2. Pipeline Ekstraksi Kedipan Real-Time (MediaPipe + EAR)</a></li><li class="level-2"><a href="#3-perbandingan-performa-model-from-scratch">3. Perbandingan Performa Model (From Scratch)</a></li><li class="level-3"><a href="#contoh-penggunaan-model-terlatih">Contoh Penggunaan Model Terlatih</a></li></ul>
+            </aside>
+          
+        </div>
+
+        <nav class="report-pager" aria-label="Navigasi proyek">
+          
+            <a class="pager-card" href="../../projects/ner-for-fraud-identification/index.html">
+              <span>← Proyek Sebelumnya</span>
+              <strong>NER for Fraud Identification</strong>
+            </a>
+          
+          
+            <a class="pager-card next" href="../../projects/lapis-satu-bps-madiun/index.html">
+              <span>Proyek Berikutnya →</span>
+              <strong>LAPIS SATU — BPS Kabupaten Madiun</strong>
+            </a>
+          
+        </nav>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Rakan Refaya Dewangga</span>
+      <span>-</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="../../assets/vendor/chartjs/chart.umd.min.js"></script>
+  <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pengembangan aplikasi mobile Layanan Pengaduan dan Diseminasi Statistik Satu Pintu (LAPIS SATU) untuk BPS Kabupaten Madiun dari nol menggunakan Flutter dan Firebase hingga rilis produksi di Google PlayStore." />
+  <title>LAPIS SATU — BPS Kabupaten Madiun — Rakan Refaya Dewangga — Portfolio</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  
+</head>
+<body id="top">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../index.html">RRD<span>.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../../index.html#about">Tentang</a><a href="../../index.html#skills">Keahlian</a><a href="../../index.html#work">Proyek</a><a href="../../index.html#experience">Pengalaman</a><a href="../../index.html#contact">Kontak</a>
+        <a href="../../projects/index.html" class="active">Semua Proyek</a>
+      </nav>
+      <button class="menu" id="menuBtn" type="button" aria-label="Buka navigasi" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    
+    <div class="page-header">
+      <div class="wrap">
+        <div class="breadcrumb">
+          <a href="../../index.html">Beranda</a>
+          <span>/</span>
+          <a href="../../projects/index.html">Proyek</a>
+          <span>/</span>
+          <span>LAPIS SATU — BPS Kabupaten Madiun</span>
+        </div>
+
+        <div class="report-meta-row">
+          <span>PROJECT 04</span>
+          <span>·</span>
+          <span>MOBILE APP / PRODUCTION</span>
+          <span>·</span><span>2025-12</span>
+          <span>·</span>
+          <span>2 min read</span>
+          
+        </div>
+
+        <h1 class="page-title">LAPIS SATU — BPS Kabupaten Madiun<span style="color:#777777">.</span></h1>
+        <p class="page-lead">Pengembangan aplikasi mobile Layanan Pengaduan dan Diseminasi Statistik Satu Pintu (LAPIS SATU) untuk BPS Kabupaten Madiun dari nol menggunakan Flutter dan Firebase hingga rilis produksi di Google PlayStore.</p>
+
+        <div class="tags" style="margin-top:20px;"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>Google PlayStore</span></div>
+
+        <div class="report-actions">
+          
+          <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.ipds_bps.lapis_satu&amp;hl=id" target="_blank" rel="noreferrer noopener">Live Demo ↗</a>
+          <a class="btn ghost" href="../../projects/index.html">← Semua Proyek</a>
+        </div>
+
+        
+          <div class="metrics-grid">
+            <div class="metric-box"><span>Distribusi</span><strong>Google PlayStore</strong></div><div class="metric-box"><span>Stack</span><strong>Flutter &amp; Firebase</strong></div><div class="metric-box"><span>Instansi</span><strong>BPS Kab. Madiun</strong></div><div class="metric-box"><span>Status</span><strong>Production</strong></div>
+          </div>
+        
+      </div>
+    </div>
+
+    <section class="report-section">
+      <div class="wrap">
+        
+          <details class="toc-mobile">
+            <summary>Daftar Isi Laporan (3)</summary>
+            <ul class="toc-list"><li class="level-2"><a href="#1-latar-belakang-tujuan">1. Latar Belakang &amp; Tujuan</a></li><li class="level-2"><a href="#2-arsitektur-aplikasi-flutter-firebase">2. Arsitektur Aplikasi (Flutter + Firebase)</a></li><li class="level-2"><a href="#3-fitur-utama-siklus-pengembangan">3. Fitur Utama &amp; Siklus Pengembangan</a></li></ul>
+          </details>
+        
+
+        <div class="report-layout">
+          <article class="prose">
+            <h1 id="lapis-satu-aplikasi-layanan-bps-kabupaten-madiun" tabindex="-1">LAPIS SATU — Aplikasi Layanan BPS Kabupaten Madiun</h1>
+<p><strong>LAPIS SATU</strong> (<em>Layanan Pengaduan dan Diseminasi Statistik Satu Pintu</em>) merupakan aplikasi mobile resmi untuk <strong>Badan Pusat Statistik (BPS) Kabupaten Madiun</strong> yang saya kembangkan dari tahap perancangan hingga rilis produksi di <strong>Google PlayStore</strong> selama program magang (<em>Agustus – Desember 2025</em>).</p>
+<ul>
+<li><strong>Tautan Publikasi:</strong> <a href="https://play.google.com/store/apps/details?id=com.ipds_bps.lapis_satu&amp;hl=id" target="_blank" rel="noreferrer noopener">LAPIS SATU di Google PlayStore</a></li>
+</ul>
+<div class="callout callout-important"><div class="callout-title">IMPORTANT</div><div class="callout-body"><p>Proyek ini dibangun sebagai perangkat lunak internal instansi pemerintah (<strong>closed-source</strong>), sehingga kode sumber repositori bersifat privat dan tidak dipublikasikan di GitHub. Informasi selengkapnya mengenai aplikasi produksi dapat diakses langsung melalui tautan Google PlayStore di atas.</p>
+</div></div>
+<h2 id="1-latar-belakang-tujuan" tabindex="-1">1. Latar Belakang &amp; Tujuan</h2>
+<p>Masyarakat dan pengguna data statistik daerah kerap membutuhkan satu portal terpadu yang cepat untuk mengakses publikasi/indikator statistik sekaligus menyampaikan pengaduan atau permintaan layanan data kepada BPS Kabupaten Madiun. Melalui pendekatan <em>cross-platform mobile</em>, <strong>LAPIS SATU</strong> menyatukan fungsi layanan publik dan diseminasi informasi dalam satu genggaman Android.</p>
+<h2 id="2-arsitektur-aplikasi-flutter-firebase" tabindex="-1">2. Arsitektur Aplikasi (Flutter + Firebase)</h2>
+<p>Aplikasi dikembangkan dengan <strong>Dart &amp; Flutter</strong> untuk antarmuka responsif, terhubung dengan ekosistem <strong>Firebase</strong> guna menangani autentikasi, penyimpanan data layanan secara <em>real-time</em>, dan pengelolaan berkas pengaduan.</p>
+<figure class="report-visual report-mermaid-wrap"><pre class="mermaid">flowchart LR
+  A[&quot;Pengguna / Masyarakat&quot;] --&gt; B[&quot;Flutter Mobile App (UI &amp; State)&quot;]
+  B --&gt; C[&quot;Firebase Authentication&quot;]
+  B --&gt; D[&quot;Cloud Firestore (Tiket &amp; Katalog Data)&quot;]
+  B --&gt; E[&quot;Firebase Storage (Lampiran Bukti)&quot;]
+  D --&gt; F[&quot;Admin / Operator BPS Kab. Madiun&quot;]
+  E --&gt; F</pre></figure>
+<h2 id="3-fitur-utama-siklus-pengembangan" tabindex="-1">3. Fitur Utama &amp; Siklus Pengembangan</h2>
+<ol>
+<li><strong>Diseminasi Statistik Satu Pintu:</strong> Menyediakan akses terstruktur menuju informasi dan indikator statistik resmi BPS Kabupaten Madiun.</li>
+<li><strong>Layanan Pengaduan Terintegrasi:</strong> Memudahkan pengguna mengirim laporan atau konsultasi layanan lengkap beserta pelacakan status penanganan.</li>
+<li><strong>Sinkronisasi Cloud Real-Time:</strong> Memanfaatkan Cloud Firestore dan Firebase Storage agar status pengaduan serta dokumen pendukung terbarui secara langsung tanpa jeda.</li>
+<li><strong>End-to-End Release Pipeline:</strong> Meliputi desain antarmuka, integrasi backend Firebase, pengujian perangkat Android, pembuatan <em>signed app bundle</em>, hingga proses review dan publikasi resmi di Google Play Console (<code>com.ipds_bps.lapis_satu</code>).</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">TIP</div><div class="callout-body"><p>Pengalaman mengembangkan aplikasi produksi end-to-end ini memperkuat kemampuan rekayasa perangkat lunak saya di luar pemodelan ML semata—mulai dari arsitektur klien-cloud hingga kepatuhan terhadap standar rilis toko aplikasi resmi.</p>
+</div></div>
+
+          </article>
+
+          
+            <aside class="toc-sidebar" aria-label="Daftar Isi">
+              <div class="toc-title">Daftar Isi</div>
+              <ul class="toc-list"><li class="level-2"><a href="#1-latar-belakang-tujuan">1. Latar Belakang &amp; Tujuan</a></li><li class="level-2"><a href="#2-arsitektur-aplikasi-flutter-firebase">2. Arsitektur Aplikasi (Flutter + Firebase)</a></li><li class="level-2"><a href="#3-fitur-utama-siklus-pengembangan">3. Fitur Utama &amp; Siklus Pengembangan</a></li></ul>
+            </aside>
+          
+        </div>
+
+        <nav class="report-pager" aria-label="Navigasi proyek">
+          
+            <a class="pager-card" href="../../projects/early-drowsiness-detection/index.html">
+              <span>← Proyek Sebelumnya</span>
+              <strong>Early Drowsiness Detection</strong>
+            </a>
+          
+          
+            <a class="pager-card next" href="../../projects/pui-ai-document-retrieval/index.html">
+              <span>Proyek Berikutnya →</span>
+              <strong>Automated Evidence Document Retrieval</strong>
+            </a>
+          
+        </nav>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Rakan Refaya Dewangga</span>
+      <span>-</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

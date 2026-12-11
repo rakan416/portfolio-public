@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ekstraksi 9 kelas entitas penipuan (modus, pelaku, rekening, nominal, platform) dari diskusi forum online berbahasa Indonesia menggunakan IndoBERT yang mengantarkan tim meraih Medali Perak PKM-AMLI 2025." />
+  <title>NER for Fraud Identification — Rakan Refaya Dewangga — Portfolio</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css" />
+</head>
+<body id="top">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../index.html">RRD<span>.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../../index.html#about">Tentang</a><a href="../../index.html#skills">Keahlian</a><a href="../../index.html#work">Proyek</a><a href="../../index.html#experience">Pengalaman</a><a href="../../index.html#contact">Kontak</a>
+        <a href="../../projects/index.html" class="active">Semua Proyek</a>
+      </nav>
+      <button class="menu" id="menuBtn" type="button" aria-label="Buka navigasi" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    
+    <div class="page-header">
+      <div class="wrap">
+        <div class="breadcrumb">
+          <a href="../../index.html">Beranda</a>
+          <span>/</span>
+          <a href="../../projects/index.html">Proyek</a>
+          <span>/</span>
+          <span>NER for Fraud Identification</span>
+        </div>
+
+        <div class="report-meta-row">
+          <span>PROJECT 02</span>
+          <span>·</span>
+          <span>NLP / DEEP LEARNING</span>
+          <span>·</span><span>2025-11</span>
+          <span>·</span>
+          <span>3 min read</span>
+          <span>·</span><span class="oss-pill">Open Source</span>
+        </div>
+
+        <h1 class="page-title">NER for Fraud Identification<span style="color:#777777">.</span></h1>
+        <p class="page-lead">Ekstraksi 9 kelas entitas penipuan (modus, pelaku, rekening, nominal, platform) dari diskusi forum online berbahasa Indonesia menggunakan IndoBERT yang mengantarkan tim meraih Medali Perak PKM-AMLI 2025.</p>
+
+        <div class="tags" style="margin-top:20px;"><span>IndoBERT</span><span>NER</span><span>HuggingFace</span><span>NLP</span></div>
+
+        <div class="report-actions">
+          <a class="btn" href="https://github.com/rakan416/ner-for-fraud-identification" target="_blank" rel="noreferrer noopener">Lihat Source Code di GitHub ↗</a>
+          <a class="btn ghost" href="https://huggingface.co/rakan416/indobert-ner-for-fraud-identification" target="_blank" rel="noreferrer noopener">Live Demo ↗</a>
+          <a class="btn ghost" href="../../projects/index.html">← Semua Proyek</a>
+        </div>
+
+        
+          <div class="metrics-grid">
+            <div class="metric-box"><span>Prestasi</span><strong>Medali Perak PKM-AMLI</strong></div><div class="metric-box"><span>Token Acc</span><strong>95.4%</strong></div><div class="metric-box"><span>Entity F1</span><strong>0.80</strong></div><div class="metric-box"><span>Korpus</span><strong>4.061 Teks</strong></div>
+          </div>
+        
+      </div>
+    </div>
+
+    <section class="report-section">
+      <div class="wrap">
+        
+          <details class="toc-mobile">
+            <summary>Daftar Isi Laporan (4)</summary>
+            <ul class="toc-list"><li class="level-2"><a href="#1-skema-anotasi-9-entitas-penipuan">1. Skema Anotasi 9 Entitas Penipuan</a></li><li class="level-2"><a href="#2-arsitektur-konfigurasi-fine-tuning">2. Arsitektur &amp; Konfigurasi Fine-Tuning</a></li><li class="level-3"><a href="#hyperparameter-pelatihan-nerextractionipynb">Hyperparameter Pelatihan (ner_extraction.ipynb)</a></li><li class="level-2"><a href="#3-hasil-evaluasi-kuantitatif">3. Hasil Evaluasi Kuantitatif</a></li></ul>
+          </details>
+        
+
+        <div class="report-layout">
+          <article class="prose">
+            <h1 id="named-entity-recognition-for-fraud-identification-pkm-amli-2025" tabindex="-1">Named Entity Recognition for Fraud Identification (PKM-AMLI 2025)</h1>
+<p>Proyek riset ini bertujuan mengidentifikasi pola evolusi modus penipuan di forum online berbahasa Indonesia menggunakan <em>Named Entity Recognition</em> (NER) berbasis <strong>IndoBERT</strong>. Dikembangkan oleh tim mahasiswa S1 Sains Data UNESA (<em>Rakan Refaya Dewangga, Moch. Faiz Febriawan, dan Alisha Deana Tabina</em>), karya ini berhasil meraih <strong>Medali Perak (Peringkat 2)</strong> pada ajang <strong>PKM-AMLI 2025</strong> di Universitas Negeri Gorontalo.</p>
+<ul>
+<li><strong>Dataset Publik:</strong> <a href="https://www.kaggle.com/datasets/rakan416/scamtags-indonesian-ner-for-fraud-identification" target="_blank" rel="noreferrer noopener">ScamTags Indonesian NER Dataset (Kaggle)</a></li>
+<li><strong>Model Terlatih:</strong> <a href="https://huggingface.co/rakan416/indobert-ner-for-fraud-identification" target="_blank" rel="noreferrer noopener">rakan416/indobert-ner-for-fraud-identification (HuggingFace)</a></li>
+</ul>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><div class="callout-body"><p>Total korpus yang dikumpulkan dari Twitter/X, Reddit, dan Quora (2020 – pertengahan 2025) mencapai <strong>4.061 entri teks</strong>, dengan <strong>1.056 teks</strong> beranotasi BIO (<em>950 train / 106 validation</em>) dan <strong>3.005 teks</strong> diproses oleh pipeline ekstraksi otomatis.</p>
+</div></div>
+<h2 id="1-skema-anotasi-9-entitas-penipuan" tabindex="-1">1. Skema Anotasi 9 Entitas Penipuan</h2>
+<p>Berbeda dari skema NER umum (<code>PER/ORG/LOC</code>), kami merancang taksonomi entitas kustom dengan skema penandaan <em>Beginning–Inside–Outside</em> (BIO) agar sistem mampu membedah struktur kejadian penipuan secara langsung.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Tag Entitas</th>
+<th style="text-align:left">Deskripsi Peran</th>
+<th style="text-align:left">Contoh Konteks</th>
+<th style="text-align:center">Support (Val)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>MODUS</code></td>
+<td style="text-align:left">Jenis atau skema penipuan</td>
+<td style="text-align:left"><em>skema segitiga</em>, <em>investasi bodong</em></td>
+<td style="text-align:center">165</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>ACTION</code></td>
+<td style="text-align:left">Tindakan atau instruksi pelaku</td>
+<td style="text-align:left"><em>transfer</em>, <em>klik link</em>, <em>blokir</em></td>
+<td style="text-align:center">151</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>PRODUK</code></td>
+<td style="text-align:left">Objek umpan transaksi</td>
+<td style="text-align:left"><em>mobil</em>, <em>tanah</em>, <em>iPhone</em></td>
+<td style="text-align:center">54</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>PERSON</code></td>
+<td style="text-align:left">Pelaku atau identitas terkait</td>
+<td style="text-align:left"><em>admin</em>, <em>penipu</em>, nama akun</td>
+<td style="text-align:center">32</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>PLATFORM</code></td>
+<td style="text-align:left">Media atau platform tempat kejadian</td>
+<td style="text-align:left"><em>WhatsApp</em>, <em>Instagram</em>, <em>Telegram</em></td>
+<td style="text-align:center">27</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>NOMINAL</code></td>
+<td style="text-align:left">Nilai kerugian atau uang yang diminta</td>
+<td style="text-align:left"><em>5 juta</em>, <em>925rb</em>, <em>100rb</em></td>
+<td style="text-align:center">26</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>LAYANAN</code></td>
+<td style="text-align:left">Jasa yang ditawarkan sebagai kedok</td>
+<td style="text-align:left"><em>jual beli</em>, <em>top up game</em></td>
+<td style="text-align:center">21</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>KONTAK</code></td>
+<td style="text-align:left">Nomor atau kontak pelaku</td>
+<td style="text-align:left">nomor telepon, <em>email</em></td>
+<td style="text-align:center">10</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>REK</code></td>
+<td style="text-align:left">Rekening bank atau akun <em>e-wallet</em></td>
+<td style="text-align:left"><em>BCA 123xxxx</em>, <em>Mandiri</em>, <em>Dana</em></td>
+<td style="text-align:center">8</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-arsitektur-konfigurasi-fine-tuning" tabindex="-1">2. Arsitektur &amp; Konfigurasi Fine-Tuning</h2>
+<p>Model dasar <a href="https://huggingface.co/indobenchmark/indobert-base-p2" target="_blank" rel="noreferrer noopener"><code>indobenchmark/indobert-base-p2</code></a> (12 <em>Transformer layers</em>) dilakukan <em>full fine-tuning</em> seluruh parameter sebanyak <strong>123.865.363 parameter</strong> memakai <em>WordPiece tokenizer</em>.</p>
+<figure class="report-visual report-mermaid-wrap"><pre class="mermaid">flowchart LR
+  A[&quot;Scraping Forum 4.061 Teks&quot;] --&gt; B[&quot;Case Folding &amp; Noise Removal&quot;]
+  B --&gt; C[&quot;Anotasi Skema BIO (1.056 Teks)&quot;]
+  C --&gt; D[&quot;Split 9:1 (950 Train / 106 Val)&quot;]
+  D --&gt; E[&quot;Full Fine-Tuning IndoBERT (5 Epoch)&quot;]
+  E --&gt; F[&quot;Ekstraksi Entitas 3.005 Korpus Utama&quot;]</pre></figure>
+<p>Untuk setiap token ke-<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> dari representasi tersembunyi akhir <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mn>768</mn></msup></mrow><annotation encoding="application/x-tex">h_i \in \mathbb{R}^{768}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">768</span></span></span></span></span></span></span></span></span></span></span></span>, distribusi probabilitas label BIO dihitung melalui proyeksi linier dan <em>Softmax</em>, sedangkan evaluasi entitas diukur dengan <em>F1-Score</em>:</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mi>k</mi><mo>∣</mo><msub><mi>h</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msubsup><mi>w</mi><mi>k</mi><mi mathvariant="normal">⊤</mi></msubsup><msub><mi>h</mi><mi>i</mi></msub><mo>+</mo><msub><mi>b</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mrow><munder><mo>∑</mo><mi>j</mi></munder><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msubsup><mi>w</mi><mi>j</mi><mi mathvariant="normal">⊤</mi></msubsup><msub><mi>h</mi><mi>i</mi></msub><mo>+</mo><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mo>⋅</mo><mtext>Precision</mtext><mo>⋅</mo><mtext>Recall</mtext></mrow><mrow><mtext>Precision</mtext><mo>+</mo><mtext>Recall</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(y_i = k \mid h_i) = \frac{\exp(w_k^\top h_i + b_k)}{\sum_{j} \exp(w_j^\top h_i + b_j)}, \qquad F_1 = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.6828em;vertical-align:-1.1567em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5261em;"><span style="top:-2.2791em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.162em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">exp</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8309em;"><span style="top:-2.4231em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.413em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop">exp</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-2.4169em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2831em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1567em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1408em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">Precision</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">Recall</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">Precision</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">Recall</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<h3 id="hyperparameter-pelatihan-nerextractionipynb" tabindex="-1">Hyperparameter Pelatihan (<code>ner_extraction.ipynb</code>)</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><button type="button" class="copy-code-btn" data-copy-code>Copy</button></div><pre><code class="hljs">training_args = TrainingArguments(
+    num_train_epochs=<span class="hljs-number">5</span>,
+    learning_rate=<span class="hljs-number">2e-5</span>,
+    per_device_train_batch_size=<span class="hljs-number">16</span>,
+    optim=<span class="hljs-string">&quot;adamw_torch&quot;</span>,
+    lr_scheduler_type=<span class="hljs-string">&quot;cosine&quot;</span>,
+    warmup_ratio=<span class="hljs-number">0.1</span>,
+    weight_decay=<span class="hljs-number">0.01</span>,
+)
+</code></pre></div>
+<h2 id="3-hasil-evaluasi-kuantitatif" tabindex="-1">3. Hasil Evaluasi Kuantitatif</h2>
+<p>Setelah 5 epoch (<code>310 global steps</code>, <code>train_loss = 0.2868</code>, <code>eval_loss = 0.1590</code>), model mencapai <strong>Token Accuracy 95,41%</strong>, <strong>Entity Precision 78,97%</strong>, <strong>Entity Recall 80,57%</strong>, dan <strong>Micro F1-Score 79,76%</strong> (<code>weighted avg F1 = 0.80</code>) pada 494 entitas himpunan validasi.</p>
+<figure class="report-visual report-chart-wrap"><div class="chart-canvas-box" style="height:360px"><canvas class="report-chart" data-chart-b64="eyJ0eXBlIjoiYmFyIiwiZGF0YSI6eyJsYWJlbHMiOlsiQUNUSU9OIiwiTU9EVVMiLCJOT01JTkFMIiwiUExBVEZPUk0iLCJMQVlBTkFOIiwiS09OVEFLIiwiUEVSU09OIiwiUFJPRFVLIiwiUkVLIl0sImRhdGFzZXRzIjpbeyJsYWJlbCI6IlByZWNpc2lvbiIsImRhdGEiOlswLjk1LDAuODYsMC44MSwwLjY1LDAuNzEsMC41LDAuNjMsMC40OSwwLjU3XSwiYmFja2dyb3VuZENvbG9yIjoiI2VjZWNlYyJ9LHsibGFiZWwiOiJSZWNhbGwiLCJkYXRhIjpbMC45MywwLjg2LDAuODUsMC44MSwwLjU3LDAuOCwwLjUzLDAuNTcsMC41XSwiYmFja2dyb3VuZENvbG9yIjoiIzlhOWE5YSJ9LHsibGFiZWwiOiJGMS1TY29yZSIsImRhdGEiOlswLjk0LDAuODYsMC44MywwLjcyLDAuNjMsMC42MiwwLjU4LDAuNTMsMC41M10sImJhY2tncm91bmRDb2xvciI6IiM1ODU4NTgifV19LCJvcHRpb25zIjp7InJlc3BvbnNpdmUiOnRydWUsIm1haW50YWluQXNwZWN0UmF0aW8iOmZhbHNlLCJwbHVnaW5zIjp7ImxlZ2VuZCI6eyJsYWJlbHMiOnsiY29sb3IiOiIjZDRkNGQ0In19fSwic2NhbGVzIjp7IngiOnsidGlja3MiOnsiY29sb3IiOiIjYThhOGE4In0sImdyaWQiOnsiY29sb3IiOiIjMjQyNDI0In19LCJ5Ijp7Im1pbiI6MCwibWF4IjoxLjA1LCJ0aWNrcyI6eyJjb2xvciI6IiNhOGE4YTgifSwiZ3JpZCI6eyJjb2xvciI6IiMyNDI0MjQifX19fX0="></canvas></div><figcaption>Precision, Recall, dan F1-Score per kelas entitas pada evaluasi validasi IndoBERT NER (494 entitas).</figcaption></figure>
+<div class="callout callout-tip"><div class="callout-title">TIP</div><div class="callout-body"><p>Entitas dengan <em>support</em> tinggi seperti <strong><code>ACTION</code></strong> (<code>F1 = 0.94</code>), <strong><code>MODUS</code></strong> (<code>F1 = 0.86</code>), dan <strong><code>NOMINAL</code></strong> (<code>F1 = 0.83</code>) berhasil diekstraksi dengan presisi dan <em>recall</em> tinggi, memudahkan analisis kronologi penipuan serta nominal kerugian secara otomatis pada ribuan unggahan forum.</p>
+</div></div>
+
+          </article>
+
+          
+            <aside class="toc-sidebar" aria-label="Daftar Isi">
+              <div class="toc-title">Daftar Isi</div>
+              <ul class="toc-list"><li class="level-2"><a href="#1-skema-anotasi-9-entitas-penipuan">1. Skema Anotasi 9 Entitas Penipuan</a></li><li class="level-2"><a href="#2-arsitektur-konfigurasi-fine-tuning">2. Arsitektur &amp; Konfigurasi Fine-Tuning</a></li><li class="level-3"><a href="#hyperparameter-pelatihan-nerextractionipynb">Hyperparameter Pelatihan (ner_extraction.ipynb)</a></li><li class="level-2"><a href="#3-hasil-evaluasi-kuantitatif">3. Hasil Evaluasi Kuantitatif</a></li></ul>
+            </aside>
+          
+        </div>
+
+        <nav class="report-pager" aria-label="Navigasi proyek">
+          
+            <a class="pager-card" href="../../projects/traditional-food-classification/index.html">
+              <span>← Proyek Sebelumnya</span>
+              <strong>Indonesian Traditional Food Classification</strong>
+            </a>
+          
+          
+            <a class="pager-card next" href="../../projects/early-drowsiness-detection/index.html">
+              <span>Proyek Berikutnya →</span>
+              <strong>Early Drowsiness Detection</strong>
+            </a>
+          
+        </nav>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Rakan Refaya Dewangga</span>
+      <span>-</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="../../assets/vendor/chartjs/chart.umd.min.js"></script>
+  <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

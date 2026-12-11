@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aplikasi web optimasi rute perjalanan kereta dan pesawat berdasarkan harga termurah atau durasi tercepat menggunakan representasi graf dan algoritma Uniform Cost Search (UCS)." />
+  <title>Transto — Travel Route Optimizer — Rakan Refaya Dewangga — Portfolio</title>
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css" />
+</head>
+<body id="top">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../index.html">RRD<span>.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../../index.html#about">Tentang</a><a href="../../index.html#skills">Keahlian</a><a href="../../index.html#work">Proyek</a><a href="../../index.html#experience">Pengalaman</a><a href="../../index.html#contact">Kontak</a>
+        <a href="../../projects/index.html" class="active">Semua Proyek</a>
+      </nav>
+      <button class="menu" id="menuBtn" type="button" aria-label="Buka navigasi" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    
+    <div class="page-header">
+      <div class="wrap">
+        <div class="breadcrumb">
+          <a href="../../index.html">Beranda</a>
+          <span>/</span>
+          <a href="../../projects/index.html">Proyek</a>
+          <span>/</span>
+          <span>Transto — Travel Route Optimizer</span>
+        </div>
+
+        <div class="report-meta-row">
+          <span>PROJECT 08</span>
+          <span>·</span>
+          <span>ALGORITHMS / WEB APP</span>
+          <span>·</span><span>2025-08</span>
+          <span>·</span>
+          <span>1 min read</span>
+          <span>·</span><span class="oss-pill">Open Source</span>
+        </div>
+
+        <h1 class="page-title">Transto — Travel Route Optimizer<span style="color:#777777">.</span></h1>
+        <p class="page-lead">Aplikasi web optimasi rute perjalanan kereta dan pesawat berdasarkan harga termurah atau durasi tercepat menggunakan representasi graf dan algoritma Uniform Cost Search (UCS).</p>
+
+        <div class="tags" style="margin-top:20px;"><span>Uniform Cost Search</span><span>Graph</span><span>Flask</span><span>Selenium</span></div>
+
+        <div class="report-actions">
+          <a class="btn" href="https://github.com/rakan416/transto" target="_blank" rel="noreferrer noopener">Lihat Source Code di GitHub ↗</a>
+          
+          <a class="btn ghost" href="../../projects/index.html">← Semua Proyek</a>
+        </div>
+
+        
+          <div class="metrics-grid">
+            <div class="metric-box"><span>Algoritma</span><strong>Uniform Cost Search</strong></div><div class="metric-box"><span>Struktur Data</span><strong>Weighted Graph</strong></div><div class="metric-box"><span>Akuisisi</span><strong>Selenium Scraper</strong></div><div class="metric-box"><span>Backend</span><strong>Flask + Docker</strong></div>
+          </div>
+        
+      </div>
+    </div>
+
+    <section class="report-section">
+      <div class="wrap">
+        
+          <details class="toc-mobile">
+            <summary>Daftar Isi Laporan (2)</summary>
+            <ul class="toc-list"><li class="level-2"><a href="#1-pemodelan-graf-algoritma-uniform-cost-search-ucs">1. Pemodelan Graf &amp; Algoritma Uniform Cost Search (UCS)</a></li><li class="level-2"><a href="#2-stack-fitur-aplikasi">2. Stack &amp; Fitur Aplikasi</a></li></ul>
+          </details>
+        
+
+        <div class="report-layout">
+          <article class="prose">
+            <h1 id="transto-travel-route-optimizer" tabindex="-1">Transto — Travel Route Optimizer</h1>
+<p><strong>Transto</strong> adalah aplikasi web perencana perjalanan berbasis <strong>Flask</strong> yang dikembangkan bersama <strong>M. Faiz Febriawan</strong> dan <strong>Dafinna A. Kirana</strong> untuk mata kuliah <em>Desain dan Analisis Algoritma</em>. Aplikasi ini membantu pengguna menemukan rute perjalanan pesawat maupun kereta terbaik berdasarkan <strong>biaya termurah</strong> atau <strong>durasi tersingkat</strong>.</p>
+<h2 id="1-pemodelan-graf-algoritma-uniform-cost-search-ucs" tabindex="-1">1. Pemodelan Graf &amp; Algoritma Uniform Cost Search (UCS)</h2>
+<p>Jaringan rute transportasi direpresentasikan sebagai graf berbobot (<em>weighted graph</em> yang tersimpan dalam <code>full_graph.pickle</code>): setiap <strong>kota</strong> bertindak sebagai <em>node</em> dan setiap jadwal <strong>tiket</strong> penghubung bertindak sebagai <em>edge</em> berbiaya fleksibel (harga tiket atau lama perjalanan).</p>
+<figure class="report-visual report-mermaid-wrap"><pre class="mermaid">flowchart LR
+  A[&quot;Scraping Tiket (Selenium WebDriver)&quot;] --&gt; B[&quot;Konstruksi Weighted Graph&quot;]
+  B --&gt; C[&quot;Input Kota Asal, Tujuan, &amp; Kriteria&quot;]
+  C --&gt; D[&quot;Uniform Cost Search (UCS)&quot;]
+  D --&gt; E[&quot;Rekomendasi Rute Optimal (Harga / Waktu)&quot;]</pre></figure>
+<p>Dengan mengekspansi <em>node</em> berdasarkan biaya kumulatif jalur terkecil <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> melalui antrean prioritas, <strong>Uniform Cost Search</strong> menjamin rute pertama yang mencapai kota tujuan memiliki total biaya minimum:</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>+</mo><mi>c</mi><mo stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><msup><mi>n</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msup><mi>n</mi><mo>∗</mo></msup><mo>=</mo><mi>arg</mi><mo>⁡</mo><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>∈</mo><mtext>Frontier</mtext></mrow></munder><mi>g</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g(n&#x27;) = g(n) + c(n, n&#x27;), \qquad n^* = \arg\min_{n \in \text{Frontier}} g(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0519em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0519em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7387em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.5217em;vertical-align:-0.7717em;"></span><span class="mop">ar<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-2.3557em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mrel mtight">∈</span><span class="mord text mtight"><span class="mord mtight">Frontier</span></span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">min</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7717em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span></div>
+<h2 id="2-stack-fitur-aplikasi" tabindex="-1">2. Stack &amp; Fitur Aplikasi</h2>
+<ul>
+<li><strong>Data Acquisition:</strong> <em>Scraping</em> jadwal, harga, durasi, dan transit dari <code>tiket.com</code> memakai <strong>Selenium WebDriver</strong>.</li>
+<li><strong>Algoritma Pencarian &amp; Pengurutan:</strong> Implementasi <strong>Uniform Cost Search (UCS)</strong> serta algoritma <em>sorting</em> kustom pada <code>backend.py</code>.</li>
+<li><strong>Web &amp; Deployment:</strong> Backend <strong>Flask</strong> (<code>app.py</code>), antarmuka HTML/CSS di <code>templates/</code> &amp; <code>static/</code>, serta dukungan kontainerisasi lewat <code>Dockerfile</code>.</li>
+</ul>
+
+          </article>
+
+          
+            <aside class="toc-sidebar" aria-label="Daftar Isi">
+              <div class="toc-title">Daftar Isi</div>
+              <ul class="toc-list"><li class="level-2"><a href="#1-pemodelan-graf-algoritma-uniform-cost-search-ucs">1. Pemodelan Graf &amp; Algoritma Uniform Cost Search (UCS)</a></li><li class="level-2"><a href="#2-stack-fitur-aplikasi">2. Stack &amp; Fitur Aplikasi</a></li></ul>
+            </aside>
+          
+        </div>
+
+        <nav class="report-pager" aria-label="Navigasi proyek">
+          
+            <a class="pager-card" href="../../projects/kkb-stock-price-prediction/index.html">
+              <span>← Proyek Sebelumnya</span>
+              <strong>KKB Stock Price Prediction</strong>
+            </a>
+          
+          <div></div>
+        </nav>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Rakan Refaya Dewangga</span>
+      <span>-</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>
