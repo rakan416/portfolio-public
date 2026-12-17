@@ -946,14 +946,81 @@ h2 {
   border-top: 1px solid var(--line);
 }
 
-.contact-links a {
+.contact-links > a,
+.contact-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding: 15px 0;
   border-bottom: 1px solid var(--line);
   color: #d0d0d0;
   transition: 0.18s ease;
+}
+
+.contact-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  transition: color 0.18s ease, padding-left 0.18s ease;
+}
+
+.contact-text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.contact-sub {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #888888;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.contact-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  border: 1px solid #303030;
+  background: #121212;
+  color: #cccccc;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.contact-copy-btn:hover {
+  border-color: #888888;
+  color: #ffffff;
+}
+
+.contact-copy-btn.copied {
+  border-color: #f1f1f1;
+  background: #f1f1f1;
+  color: #090909;
+}
+
+.contact-arrow-btn {
+  color: #777777;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  transition: transform 0.18s ease, color 0.18s ease;
 }
 
 .contact-link-label {
@@ -973,6 +1040,7 @@ h2 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
@@ -983,18 +1051,21 @@ h2 {
   transition: transform 0.18s ease, color 0.18s ease;
 }
 
-.contact-links a:hover {
+.contact-links > a:hover,
+.contact-row:hover .contact-row-main {
   color: #ffffff;
   padding-left: 6px;
 }
 
-.contact-links a:hover .contact-icon {
+.contact-links > a:hover .contact-icon,
+.contact-row:hover .contact-icon {
   border-color: #f1f1f1;
   background: #f1f1f1;
   color: #090909;
 }
 
-.contact-links a:hover .contact-arrow {
+.contact-links > a:hover .contact-arrow,
+.contact-row:hover .contact-arrow-btn {
   color: #ffffff;
   transform: translate(3px, -3px);
 }

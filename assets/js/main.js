@@ -97,6 +97,48 @@
     });
   });
 
+  // 2b. Copy Email Contact Button (with fallback for non-HTTPS contexts)
+  document.querySelectorAll('[data-copy-email]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var email = btn.getAttribute('data-copy-email') || '';
+      if (!email) return;
+      var labelSpan = btn.querySelector('span');
+      var copyLabel = btn.getAttribute('data-label-copy') || (pageLang === 'en' ? 'Copy' : 'Salin');
+      var copiedLabel = btn.getAttribute('data-label-copied') || (pageLang === 'en' ? 'Copied' : 'Tersalin');
+
+      var markCopied = function () {
+        btn.classList.add('copied');
+        if (labelSpan) labelSpan.textContent = copiedLabel;
+        setTimeout(function () {
+          btn.classList.remove('copied');
+          if (labelSpan) labelSpan.textContent = copyLabel;
+        }, 1800);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(markCopied).catch(function () {
+          var ta = document.createElement('textarea');
+          ta.value = email;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); markCopied(); } catch (_) {}
+          document.body.removeChild(ta);
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = email;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); markCopied(); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
   // 3. Image Lightbox Modal
   var lightboxImages = document.querySelectorAll('img[data-lightbox="true"]');
   if (lightboxImages.length > 0) {
