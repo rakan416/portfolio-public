@@ -1,4 +1,26 @@
 (function () {
+  var pageLang = (document.documentElement.getAttribute('lang') || 'id').toLowerCase() === 'en' ? 'en' : 'id';
+
+  // 0. Language Switcher (persist choice & preserve current hash anchor)
+  document.querySelectorAll('[data-lang-switch]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var targetLang = link.getAttribute('data-lang-switch') || 'id';
+      try {
+        window.localStorage.setItem('rrd_lang', targetLang);
+      } catch (_) {}
+      if (link.classList.contains('active')) {
+        e.preventDefault();
+        return;
+      }
+      var hash = window.location.hash;
+      var href = link.getAttribute('href') || '';
+      if (hash && href && href.indexOf('#') === -1) {
+        e.preventDefault();
+        window.location.href = href + hash;
+      }
+    });
+  });
+
   // 1. Mobile Navigation Toggle
   var menuBtn = document.getElementById('menuBtn');
   var navLinks = document.getElementById('navLinks');
@@ -13,6 +35,50 @@
         menuBtn.setAttribute('aria-expanded', 'false');
       });
     });
+  }
+
+  // 1b. Experience Tabs & Progressive Disclosure
+  var expList = document.getElementById('experienceList');
+  if (expList) {
+    var expTabs = document.querySelectorAll('[data-exp-tab]');
+    var expMoreWrap = document.getElementById('expMoreWrap');
+    var expToggleBtn = document.getElementById('expToggleBtn');
+    var extraRows = Array.prototype.slice.call(expList.querySelectorAll('[data-exp-extra="true"]'));
+    var expExpanded = false;
+
+    var syncExpState = function (activeTab) {
+      expList.setAttribute('data-active-tab', activeTab);
+      expTabs.forEach(function (tab) {
+        var isActive = tab.getAttribute('data-exp-tab') === activeTab;
+        tab.classList.toggle('active', isActive);
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      if (expMoreWrap) {
+        expMoreWrap.classList.toggle('is-hidden', activeTab !== 'work');
+      }
+    };
+
+    expTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        syncExpState(tab.getAttribute('data-exp-tab') || 'work');
+      });
+    });
+
+    if (expToggleBtn && extraRows.length > 0) {
+      expToggleBtn.addEventListener('click', function () {
+        expExpanded = !expExpanded;
+        extraRows.forEach(function (row) {
+          row.classList.toggle('is-collapsed', !expExpanded);
+        });
+        expToggleBtn.setAttribute('aria-expanded', expExpanded ? 'true' : 'false');
+        var labelSpan = expToggleBtn.querySelector('span');
+        var moreLabel = expToggleBtn.getAttribute('data-label-more') || (pageLang === 'en' ? 'Show more' : 'Tampilkan lainnya');
+        var lessLabel = expToggleBtn.getAttribute('data-label-less') || (pageLang === 'en' ? 'Show less' : 'Tampilkan lebih sedikit');
+        if (labelSpan) {
+          labelSpan.textContent = expExpanded ? lessLabel : moreLabel;
+        }
+      });
+    }
   }
 
   // 2. Copy Code Buttons
@@ -38,7 +104,8 @@
     modal.className = 'lightbox-modal';
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
-    modal.innerHTML = '<button type="button" class="lightbox-close" aria-label="Tutup gambar">Tutup ✕</button><img alt="" />';
+    var closeLabel = pageLang === 'en' ? 'Close' : 'Tutup';
+    modal.innerHTML = '<button type="button" class="lightbox-close" aria-label="' + closeLabel + '">' + closeLabel + ' ✕</button><img alt="" />';
     document.body.appendChild(modal);
     var modalImg = modal.querySelector('img');
     var closeBtn = modal.querySelector('.lightbox-close');
@@ -97,7 +164,10 @@
       });
 
       if (countEl) {
-        countEl.textContent = visibleCount + ' proyek ditampilkan';
+        countEl.textContent =
+          pageLang === 'en'
+            ? 'Showing ' + visibleCount + (visibleCount === 1 ? ' project' : ' projects')
+            : visibleCount + ' proyek ditampilkan';
       }
       if (emptyEl) {
         emptyEl.style.display = visibleCount === 0 ? 'block' : 'none';

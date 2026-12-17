@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Real-time drowsiness detection from eye-blink features using from-scratch GLVQ, MLP, and SVM." />
+  <title>Early Drowsiness Detection — Rakan Refaya Dewangga — Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/img/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png" />
+  <link rel="alternate" hreflang="id" href="../../../projects/early-drowsiness-detection/index.html" />
+  <link rel="alternate" hreflang="en" href="./index.html" />
+  <link rel="stylesheet" href="../../../assets/css/style.css" />
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css" />
+</head>
+<body id="top">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../index.html">RRD<span>+</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../../index.html#about">About</a><a href="../../index.html#skills">Skills</a><a href="../../index.html#work">Projects</a><a href="../../index.html#experience">Experience</a><a href="../../index.html#contact">Contact</a>
+        <a href="../../projects/index.html" class="active">All Projects</a>
+      </nav>
+      <div class="nav-actions">
+        
+        <div class="lang-switch" role="group" aria-label="Select language">
+          <a class="lang-btn" href="../../../projects/early-drowsiness-detection/index.html" hreflang="id" data-lang-switch="id" title="Bahasa Indonesia">
+            <svg class="flag-icon" width="18" height="13" viewBox="0 0 18 13" aria-hidden="true"><rect width="18" height="6.5" fill="#CE1126"/><rect y="6.5" width="18" height="6.5" fill="#F6F6F6"/></svg><span>ID</span>
+          </a>
+          <a class="lang-btn active" href="./index.html" hreflang="en" data-lang-switch="en" aria-current="page" title="English">
+            <svg class="flag-icon" width="18" height="13" viewBox="0 0 18 13" aria-hidden="true"><rect width="18" height="13" fill="#012169"/><path d="M0 0L18 13M18 0L0 13" stroke="#FFFFFF" stroke-width="2.4"/><path d="M0 0L18 13M18 0L0 13" stroke="#C8102E" stroke-width="1.1"/><path d="M9 0V13M0 6.5H18" stroke="#FFFFFF" stroke-width="3.6"/><path d="M9 0V13M0 6.5H18" stroke="#C8102E" stroke-width="2"/></svg><span>EN</span>
+          </a>
+        </div>
+        <button class="menu" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+    <div class="page-header">
+      <div class="wrap">
+        <div class="breadcrumb">
+          <a href="../../index.html">Home</a>
+          <span>/</span>
+          <a href="../../projects/index.html">Projects</a>
+          <span>/</span>
+          <span>Early Drowsiness Detection</span>
+        </div>
+
+        <div class="report-meta-row">
+          <span>PROJECT 06</span>
+          <span>·</span>
+          <span class="meta-chip"><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>COMPUTER VISION</span></span>
+          <span>·</span><span class="meta-chip"><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg><span>2025-12</span></span>
+          <span>·</span>
+          <span class="meta-chip"><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>3 min read</span></span>
+          <span>·</span><span class="oss-pill"><svg class="ui-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg><span>Open Source</span></span>
+        </div>
+
+        <h1 class="page-title">Early Drowsiness Detection<span style="color:#777777">.</span></h1>
+        <p class="page-lead">Real-time drowsiness detection from eye-blink features using from-scratch GLVQ, MLP, and SVM.</p>
+
+        <div class="tags" style="margin-top:20px;"><span>From-Scratch ML</span><span>MediaPipe</span><span>OpenCV</span></div>
+
+        <div class="report-actions">
+          <a class="btn" href="https://github.com/rakan416/early-drowsiness-detection" target="_blank" rel="noreferrer noopener"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>View Source on GitHub</span><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+          
+          <a class="btn ghost" href="../../projects/index.html"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span>All Projects</span></a>
+        </div>
+
+        
+          <div class="metrics-grid">
+            <div class="metric-box"><span>Best Fitness</span><strong>72.34%</strong></div><div class="metric-box"><span>Algorithms</span><strong>GLVQ · MLP · SVM</strong></div><div class="metric-box"><span>Sequence</span><strong>30 × 4 Features</strong></div><div class="metric-box"><span>Landmark</span><strong>MediaPipe EAR</strong></div>
+          </div>
+        
+      </div>
+    </div>
+
+    <section class="report-section">
+      <div class="wrap">
+        
+          <details class="toc-mobile">
+            <summary><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Report Contents (4)</span></summary>
+            <ul class="toc-list"><li class="level-2"><a href="#1-feature-exploration-3-data-scenarios">1. Feature Exploration &amp; 3 Data Scenarios</a></li><li class="level-2"><a href="#2-real-time-blink-extraction-pipeline-mediapipe-ear">2. Real-Time Blink Extraction Pipeline (MediaPipe + EAR)</a></li><li class="level-2"><a href="#3-from-scratch-model-performance-comparison">3. From-Scratch Model Performance Comparison</a></li><li class="level-3"><a href="#loading-the-trained-model">Loading the Trained Model</a></li></ul>
+          </details>
+        
+
+        <div class="report-layout">
+          <article class="prose">
+            
+            <p>This project implements an early drowsiness detection system based on eye-blink dynamics, developed as a capstone for <em>Fundamental Machine Learning</em> with <strong>Moch. Faiz Febriawan</strong> and <strong>Dafinna Artha Kirana</strong>. Our primary focus was implementing <strong>GLVQ</strong>, <strong>MLP-Backpropagation</strong>, and <strong>SVM-SMO</strong> completely <strong>from scratch</strong> without relying on off-the-shelf classifier libraries.</p>
+<ul>
+<li><strong>Reference Dataset:</strong> <a href="https://github.com/rezaghoddoosian/Early-Drowsiness-Detection" target="_blank" rel="noreferrer noopener">UTA-RLDD Blink Extraction</a> (<em>Ghoddoosian et al., Apr 2019</em> — DOI: <code>10.48550/arXiv.1904.07312</code>)</li>
+</ul>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><div class="callout-body"><p>Each training sample is structured as a <code>30 × 4</code> tensor representing 30 consecutive blink events with 4 kinematic features: <strong>Frequency</strong>, <strong>Amplitude</strong>, <strong>Duration</strong>, and <strong>Velocity</strong>.</p>
+</div></div>
+<h2 id="1-feature-exploration-3-data-scenarios" tabindex="-1">1. Feature Exploration &amp; 3 Data Scenarios</h2>
+<p>Distributional analysis across <strong>Alert (0)</strong>, <strong>Low-Vigilant (1)</strong>, and <strong>Drowsy (2)</strong> reveals clear statistical shifts—particularly mean <strong>blink duration</strong> rising from <code>0.04</code> (<em>Alert</em>) to <code>0.46</code> (<em>Low-Vigilant</em>) and <code>1.11</code> (<em>Drowsy</em>), while <strong>velocity</strong> declines from <code>0.17</code> down to <code>-0.39</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Blink Feature</th>
+<th style="text-align:center">Alert (Mean ± Std)</th>
+<th style="text-align:center">Low-Vigilant (Mean ± Std)</th>
+<th style="text-align:center">Drowsy (Mean ± Std)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Frequency (<code>Col 0</code>)</strong></td>
+<td style="text-align:center"><code>-1.84 ± 10.16</code></td>
+<td style="text-align:center"><code>28.01 ± 53.11</code></td>
+<td style="text-align:center"><code>23.45 ± 43.94</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Amplitude (<code>Col 1</code>)</strong></td>
+<td style="text-align:center"><code>0.16 ± 1.11</code></td>
+<td style="text-align:center"><code>0.11 ± 1.69</code></td>
+<td style="text-align:center"><code>-0.31 ± 1.65</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Duration (<code>Col 2</code>)</strong></td>
+<td style="text-align:center"><code>0.04 ± 1.15</code></td>
+<td style="text-align:center"><code>0.46 ± 2.41</code></td>
+<td style="text-align:center"><code>1.11 ± 5.11</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Velocity (<code>Col 3</code>)</strong></td>
+<td style="text-align:center"><code>0.17 ± 1.09</code></td>
+<td style="text-align:center"><code>0.01 ± 1.64</code></td>
+<td style="text-align:center"><code>-0.39 ± 1.66</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Based on these findings, we benchmarked three representation scenarios:</p>
+<ol>
+<li><strong>SC 1 (Base Model):</strong> Flattened full <code>30 × 4</code> matrix (<code>120</code> features).</li>
+<li><strong>SC 2 (Mean Model):</strong> Mean aggregation per feature across the 30-blink window (<code>4</code> aggregate features).</li>
+<li><strong>SC 3 (Clean Per-Blink):</strong> Single-blink segmentation with per-class outlier cleaning.</li>
+</ol>
+<h2 id="2-real-time-blink-extraction-pipeline-mediapipe-ear" tabindex="-1">2. Real-Time Blink Extraction Pipeline (MediaPipe + EAR)</h2>
+<p>To bridge our trained classical models with live webcam feeds, we built an <strong>8-eye-landmark</strong> extractor using <strong>MediaPipe</strong> that computes <em>Eye Aspect Ratio</em> (<strong>EAR</strong>) across a 13-frame sliding window.</p>
+<figure class="report-visual report-mermaid-wrap"><pre class="mermaid">flowchart LR
+  A[&quot;Live Camera Feed&quot;] --&gt; B[&quot;MediaPipe Face Landmarks&quot;]
+  B --&gt; C[&quot;Compute Eye Aspect Ratio (EAR)&quot;]
+  C --&gt; D[&quot;13-Frame Window (Min at Index 7 &lt; 0.2)&quot;]
+  D --&gt; E[&quot;Extract Freq, Amp, Dur, Velocity&quot;]
+  E --&gt; F[&quot;MLP-Backpropagation Classifier&quot;]</pre></figure>
+<p>Conceptually, <em>Eye Aspect Ratio</em> compares vertical eyelid distances against horizontal eye width <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>…</mo><msub><mi>p</mi><mn>6</mn></msub></mrow><annotation encoding="application/x-tex">p_1 \dots p_6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, while <em>MLP-Backpropagation</em> (1 <em>hidden layer</em> + <em>Sigmoid</em> activation) updates weights via chain-rule gradient descent:</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>EAR</mtext><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∥</mi><msub><mi>p</mi><mn>2</mn></msub><mo>−</mo><msub><mi>p</mi><mn>6</mn></msub><mi mathvariant="normal">∥</mi><mo>+</mo><mi mathvariant="normal">∥</mi><msub><mi>p</mi><mn>3</mn></msub><mo>−</mo><msub><mi>p</mi><mn>5</mn></msub><mi mathvariant="normal">∥</mi></mrow><mrow><mn>2</mn><mtext> </mtext><mi mathvariant="normal">∥</mi><msub><mi>p</mi><mn>1</mn></msub><mo>−</mo><msub><mi>p</mi><mn>4</mn></msub><mi mathvariant="normal">∥</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><mi>σ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>w</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>w</mi><mi>t</mi></msub><mo>−</mo><mi>η</mi><msub><mi mathvariant="normal">∇</mi><mi>w</mi></msub><mi mathvariant="script">L</mi></mrow><annotation encoding="application/x-tex">\text{EAR} = \frac{\|p_2 - p_6\| + \|p_3 - p_5\|}{2\,\|p_1 - p_4\|}, \qquad \sigma(z) = \frac{1}{1 + e^{-z}}, \qquad w_{t+1} = w_t - \eta \nabla_{w} \mathcal{L}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">EAR</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∥</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∥</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∥</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∥</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">∥</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∥</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0908em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6973em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight" style="margin-right:0.044em;">z</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="mord"><span class="mord">∇</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathcal">L</span></span></span></span></span></div>
+<h2 id="3-from-scratch-model-performance-comparison" tabindex="-1">3. From-Scratch Model Performance Comparison</h2>
+<p>Evaluation was conducted on <strong>27,635 validation/test samples</strong> (<code>5,236</code> class 0, <code>11,274</code> class 1, and <code>11,125</code> class 2). <strong>SC 2 (Mean Model)</strong> paired with <strong>MLP-Backpropagation</strong> achieved the strongest convergence compared to GLVQ and One-vs-One SVM-SMO, reaching a <em>best epoch fitness</em> of <strong>72.34%</strong> after tuning.</p>
+<figure class="report-visual report-chart-wrap"><div class="chart-canvas-box" style="height:340px"><canvas class="report-chart" data-chart-b64="eyJ0eXBlIjoiYmFyIiwiZGF0YSI6eyJsYWJlbHMiOlsiR0xWUSAoU0MyIE1lYW4pIiwiR0xWUSAoU0MxIEJhc2UpIiwiU1ZNLVNNTyBPdk8gKFNDMSkiLCJNTFAtQlAgKFNDMSBCYXNlKSIsIk1MUC1CUCAoU0MyIE1lYW4gSW5pdCkiLCJNTFAtQlAgKFNDMiBUdW5lZCAjMSkiLCJNTFAtQlAgKFNDMiBUdW5lZCAjMikiXSwiZGF0YXNldHMiOlt7ImxhYmVsIjoiQWNjdXJhY3kgLyBGaXRuZXNzICglKSIsImRhdGEiOls0NSw1Miw1NCw1OSw2My40OCw3MC44Miw3Mi4zNF0sImJhY2tncm91bmRDb2xvciI6WyIjNGE0YTRhIiwiIzVlNWU1ZSIsIiM3MzczNzMiLCIjOGE4YThhIiwiI2E4YThhOCIsIiNjY2NjY2MiLCIjZjJmMmYyIl19XX0sIm9wdGlvbnMiOnsicmVzcG9uc2l2ZSI6dHJ1ZSwibWFpbnRhaW5Bc3BlY3RSYXRpbyI6ZmFsc2UsInBsdWdpbnMiOnsibGVnZW5kIjp7ImRpc3BsYXkiOmZhbHNlfX0sInNjYWxlcyI6eyJ4Ijp7InRpY2tzIjp7ImNvbG9yIjoiI2E4YThhOCJ9LCJncmlkIjp7ImNvbG9yIjoiIzI0MjQyNCJ9fSwieSI6eyJtaW4iOjMwLCJtYXgiOjg1LCJ0aWNrcyI6eyJjb2xvciI6IiNhOGE4YTgifSwiZ3JpZCI6eyJjb2xvciI6IiMyNDI0MjQifX19fX0="></canvas></div><figcaption>Accuracy / best fitness (%) comparison across from-scratch algorithms and preprocessing scenarios (Full_Process.ipynb).</figcaption></figure>
+<h3 id="loading-the-trained-model" tabindex="-1">Loading the Trained Model</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><button type="button" class="copy-code-btn" data-copy-code>Copy</button></div><pre><code class="hljs"><span class="hljs-keyword">import</span> pickle
+<span class="hljs-comment"># From-scratch class must be imported prior to loading the pickle</span>
+<span class="hljs-keyword">from</span> model_code.mlp_backpropagation <span class="hljs-keyword">import</span> ML_Backpropagation
+
+<span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-string">&quot;model/Mean_bp_20.pickle&quot;</span>, <span class="hljs-string">&quot;rb&quot;</span>) <span class="hljs-keyword">as</span> f:
+    model = pickle.load(f)
+</code></pre></div>
+<div class="callout callout-warning"><div class="callout-title">WARNING</div><div class="callout-body"><p>Static-threshold blink extraction (<code>EAR &lt; 0.2</code>) is sensitive to anatomical eye-shape variations across users; future work can replace it with adaptive calibration or an <em>SVM/blink-retrieval</em> detector as proposed in the UTA-RLDD paper.</p>
+</div></div>
+
+          </article>
+
+          
+            <aside class="toc-sidebar" aria-label="Table of Contents">
+              <div class="toc-title"><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Contents</span></div>
+              <ul class="toc-list"><li class="level-2"><a href="#1-feature-exploration-3-data-scenarios">1. Feature Exploration &amp; 3 Data Scenarios</a></li><li class="level-2"><a href="#2-real-time-blink-extraction-pipeline-mediapipe-ear">2. Real-Time Blink Extraction Pipeline (MediaPipe + EAR)</a></li><li class="level-2"><a href="#3-from-scratch-model-performance-comparison">3. From-Scratch Model Performance Comparison</a></li><li class="level-3"><a href="#loading-the-trained-model">Loading the Trained Model</a></li></ul>
+            </aside>
+          
+        </div>
+
+        <nav class="report-pager" aria-label="Project navigation">
+          
+            <a class="pager-card" href="../../projects/gamlok-survey-automation/index.html">
+              <span>← Previous Project</span>
+              <strong>GamLok — Automated Geospatial Survey</strong>
+            </a>
+          
+          
+            <a class="pager-card next" href="../../projects/news-content-clustering/index.html">
+              <span>Next Project →</span>
+              <strong>Indonesian News Content Clustering</strong>
+            </a>
+          
+        </nav>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Rakan Refaya Dewangga</span>
+      <span>Data Science · AI</span>
+      <a class="footer-top-link" href="#top"><span>Back to top</span><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></a>
+    </div>
+  </footer>
+
+  <script src="../../../assets/vendor/chartjs/chart.umd.min.js"></script>
+  <script src="../../../assets/vendor/mermaid/mermaid.min.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

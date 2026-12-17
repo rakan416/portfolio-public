@@ -3,20 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Sistem rekomendasi lokasi pemasangan billboard (OOH) berbasis Multi-Agent RAG, HyDE, PostgreSQL + PGVector, dan Human-in-the-Loop Interactive Intervention dengan Flask + HTMX, RBAC, serta 66 automated tests." />
+  <meta name="description" content="Rekomendasi lokasi billboard OOH berbasis Multi-Agent RAG, PGVector, dan validasi Human-in-the-Loop." />
   <title>PINS — AI Billboard Location Recommender — Rakan Refaya Dewangga — Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/img/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png" />
+  <link rel="alternate" hreflang="id" href="./index.html" />
+  <link rel="alternate" hreflang="en" href="../../en/projects/pins-location-recommender/index.html" />
   <link rel="stylesheet" href="../../assets/css/style.css" />
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css" />
 </head>
 <body id="top">
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="../../index.html">RRD<span>.</span></a>
+      <a class="brand" href="../../index.html">RRD<span>+</span></a>
       <nav class="nav-links" id="navLinks">
         <a href="../../index.html#about">Tentang</a><a href="../../index.html#skills">Keahlian</a><a href="../../index.html#work">Proyek</a><a href="../../index.html#experience">Pengalaman</a><a href="../../index.html#contact">Kontak</a>
         <a href="../../projects/index.html" class="active">Semua Proyek</a>
       </nav>
-      <button class="menu" id="menuBtn" type="button" aria-label="Buka navigasi" aria-expanded="false">Menu</button>
+      <div class="nav-actions">
+        
+        <div class="lang-switch" role="group" aria-label="Pilih bahasa">
+          <a class="lang-btn active" href="./index.html" hreflang="id" data-lang-switch="id" aria-current="page" title="Bahasa Indonesia">
+            <svg class="flag-icon" width="18" height="13" viewBox="0 0 18 13" aria-hidden="true"><rect width="18" height="6.5" fill="#CE1126"/><rect y="6.5" width="18" height="6.5" fill="#F6F6F6"/></svg><span>ID</span>
+          </a>
+          <a class="lang-btn" href="../../en/projects/pins-location-recommender/index.html" hreflang="en" data-lang-switch="en" title="English">
+            <svg class="flag-icon" width="18" height="13" viewBox="0 0 18 13" aria-hidden="true"><rect width="18" height="13" fill="#012169"/><path d="M0 0L18 13M18 0L0 13" stroke="#FFFFFF" stroke-width="2.4"/><path d="M0 0L18 13M18 0L0 13" stroke="#C8102E" stroke-width="1.1"/><path d="M9 0V13M0 6.5H18" stroke="#FFFFFF" stroke-width="3.6"/><path d="M9 0V13M0 6.5H18" stroke="#C8102E" stroke-width="2"/></svg><span>EN</span>
+          </a>
+        </div>
+        <button class="menu" id="menuBtn" type="button" aria-label="Buka navigasi" aria-expanded="false"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button>
+      </div>
     </div>
   </header>
 
@@ -35,27 +51,27 @@
         <div class="report-meta-row">
           <span>PROJECT 01</span>
           <span>·</span>
-          <span>AI / RAG &amp; MULTI-AGENT</span>
-          <span>·</span><span>2026-08</span>
+          <span class="meta-chip"><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 8V4H8"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="M2 14h1"/><path d="M21 14h1"/></svg><span>AI &amp; AUTOMATION</span></span>
+          <span>·</span><span class="meta-chip"><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg><span>2026-08</span></span>
           <span>·</span>
-          <span>3 min read</span>
+          <span class="meta-chip"><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>3 menit baca</span></span>
           
         </div>
 
         <h1 class="page-title">PINS — AI Billboard Location Recommender<span style="color:#777777">.</span></h1>
-        <p class="page-lead">Sistem rekomendasi lokasi pemasangan billboard (OOH) berbasis Multi-Agent RAG, HyDE, PostgreSQL + PGVector, dan Human-in-the-Loop Interactive Intervention dengan Flask + HTMX, RBAC, serta 66 automated tests.</p>
+        <p class="page-lead">Rekomendasi lokasi billboard OOH berbasis Multi-Agent RAG, PGVector, dan validasi Human-in-the-Loop.</p>
 
-        <div class="tags" style="margin-top:20px;"><span>Multi-Agent RAG</span><span>PGVector</span><span>HyDE</span><span>LangChain</span><span>Flask + HTMX</span></div>
+        <div class="tags" style="margin-top:20px;"><span>Multi-Agent RAG</span><span>PGVector</span><span>Flask + HTMX</span></div>
 
         <div class="report-actions">
           
           
-          <a class="btn ghost" href="../../projects/index.html">← Semua Proyek</a>
+          <a class="btn ghost" href="../../projects/index.html"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span>Semua Proyek</span></a>
         </div>
 
         
           <div class="metrics-grid">
-            <div class="metric-box"><span>Arsitektur</span><strong>4 LLM Agents</strong></div><div class="metric-box"><span>Vector DB</span><strong>PGVector</strong></div><div class="metric-box"><span>Automated Tests</span><strong>66 Passed</strong></div><div class="metric-box"><span>Akses</span><strong>Internal System</strong></div>
+            <div class="metric-box"><span>Arsitektur</span><strong>4 LLM Agents</strong></div><div class="metric-box"><span>Automated Tests</span><strong>66 Passed</strong></div><div class="metric-box"><span>Vector DB</span><strong>PGVector</strong></div><div class="metric-box"><span>Akses</span><strong>Internal System</strong></div>
           </div>
         
       </div>
@@ -65,15 +81,15 @@
       <div class="wrap">
         
           <details class="toc-mobile">
-            <summary>Daftar Isi Laporan (5)</summary>
+            <summary><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Daftar Isi Laporan (5)</span></summary>
             <ul class="toc-list"><li class="level-2"><a href="#1-arsitektur-multi-agent-rag-hybrid-search">1. Arsitektur Multi-Agent RAG &amp; Hybrid Search</a></li><li class="level-3"><a href="#matriks-4-agen-llm-embedding">Matriks 4 Agen LLM &amp; Embedding</a></li><li class="level-2"><a href="#2-formulasi-hybrid-structured-hyde-semantic-retrieval">2. Formulasi Hybrid Structured + HyDE Semantic Retrieval</a></li><li class="level-2"><a href="#3-arsitektur-web-asinkron-flask-htmx-polled-task">3. Arsitektur Web Asinkron (Flask + HTMX + Polled Task)</a></li><li class="level-2"><a href="#4-pipeline-data-ingestion-keamanan-rbac-automated-testing">4. Pipeline Data Ingestion, Keamanan RBAC &amp; Automated Testing</a></li></ul>
           </details>
         
 
         <div class="report-layout">
           <article class="prose">
-            <h1 id="pins-ai-billboard-location-recommender-system" tabindex="-1">PINS — AI Billboard Location Recommender System</h1>
-<p><strong>PINS (Location Recommender System)</strong> adalah sistem rekomendasi lokasi pemasangan media luar ruang (<em>Out-of-Home / OOH Billboard</em>) berbasis <strong>Multi-Agent RAG</strong>, <strong>Hybrid Vector Search (PostgreSQL + PGVector)</strong>, dan <strong>Human-in-the-Loop Interactive Intervention</strong>, yang saya bangun saat menjalani program magang <em>Artificial Intelligence Intern</em> di <strong>Warna Warni Media</strong>.</p>
+            
+            <p><strong>PINS (Location Recommender System)</strong> adalah sistem rekomendasi lokasi pemasangan media luar ruang (<em>Out-of-Home / OOH Billboard</em>) berbasis <strong>Multi-Agent RAG</strong>, <strong>Hybrid Vector Search (PostgreSQL + PGVector)</strong>, dan <strong>Human-in-the-Loop Interactive Intervention</strong>, yang saya bangun saat menjalani program magang <em>Artificial Intelligence Intern</em> di <strong>Warna Warni Media</strong>.</p>
 <div class="callout callout-important"><div class="callout-title">IMPORTANT</div><div class="callout-body"><p>Proyek ini merupakan sistem produksi internal perusahaan (<strong>closed-source</strong>). Demi menjaga kerahasiaan data aset billboard, kredensial, dan repositori perusahaan, kode sumber serta dataset tidak dipublikasikan dan seluruh arsitektur dirangkum secara konseptual.</p>
 </div></div>
 <h2 id="1-arsitektur-multi-agent-rag-hybrid-search" tabindex="-1">1. Arsitektur Multi-Agent RAG &amp; Hybrid Search</h2>
@@ -163,7 +179,7 @@
 
           
             <aside class="toc-sidebar" aria-label="Daftar Isi">
-              <div class="toc-title">Daftar Isi</div>
+              <div class="toc-title"><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Daftar Isi</span></div>
               <ul class="toc-list"><li class="level-2"><a href="#1-arsitektur-multi-agent-rag-hybrid-search">1. Arsitektur Multi-Agent RAG &amp; Hybrid Search</a></li><li class="level-3"><a href="#matriks-4-agen-llm-embedding">Matriks 4 Agen LLM &amp; Embedding</a></li><li class="level-2"><a href="#2-formulasi-hybrid-structured-hyde-semantic-retrieval">2. Formulasi Hybrid Structured + HyDE Semantic Retrieval</a></li><li class="level-2"><a href="#3-arsitektur-web-asinkron-flask-htmx-polled-task">3. Arsitektur Web Asinkron (Flask + HTMX + Polled Task)</a></li><li class="level-2"><a href="#4-pipeline-data-ingestion-keamanan-rbac-automated-testing">4. Pipeline Data Ingestion, Keamanan RBAC &amp; Automated Testing</a></li></ul>
             </aside>
           
@@ -185,9 +201,9 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <span>© 2026 Rakan Refaya Dewangga</span>
-      <span>-</span>
-      <a href="#top">Back to top ↑</a>
+      <span>© rakan416</span>
+      <span>Data Science · AI</span>
+      <a class="footer-top-link" href="#top"><span>Kembali ke atas</span><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></a>
     </div>
   </footer>
 

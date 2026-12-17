@@ -3,20 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Aplikasi web optimasi rute perjalanan kereta dan pesawat berdasarkan harga termurah atau durasi tercepat menggunakan representasi graf dan algoritma Uniform Cost Search (UCS)." />
+  <meta name="description" content="Optimasi rute perjalanan kereta dan pesawat termurah atau tercepat berbasis graf dan UCS." />
   <title>Transto — Travel Route Optimizer — Rakan Refaya Dewangga — Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/img/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png" />
+  <link rel="alternate" hreflang="id" href="./index.html" />
+  <link rel="alternate" hreflang="en" href="../../en/projects/transto-route-optimizer/index.html" />
   <link rel="stylesheet" href="../../assets/css/style.css" />
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css" />
 </head>
 <body id="top">
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="../../index.html">RRD<span>.</span></a>
+      <a class="brand" href="../../index.html">RRD<span>+</span></a>
       <nav class="nav-links" id="navLinks">
         <a href="../../index.html#about">Tentang</a><a href="../../index.html#skills">Keahlian</a><a href="../../index.html#work">Proyek</a><a href="../../index.html#experience">Pengalaman</a><a href="../../index.html#contact">Kontak</a>
         <a href="../../projects/index.html" class="active">Semua Proyek</a>
       </nav>
-      <button class="menu" id="menuBtn" type="button" aria-label="Buka navigasi" aria-expanded="false">Menu</button>
+      <div class="nav-actions">
+        
+        <div class="lang-switch" role="group" aria-label="Pilih bahasa">
+          <a class="lang-btn active" href="./index.html" hreflang="id" data-lang-switch="id" aria-current="page" title="Bahasa Indonesia">
+            <svg class="flag-icon" width="18" height="13" viewBox="0 0 18 13" aria-hidden="true"><rect width="18" height="6.5" fill="#CE1126"/><rect y="6.5" width="18" height="6.5" fill="#F6F6F6"/></svg><span>ID</span>
+          </a>
+          <a class="lang-btn" href="../../en/projects/transto-route-optimizer/index.html" hreflang="en" data-lang-switch="en" title="English">
+            <svg class="flag-icon" width="18" height="13" viewBox="0 0 18 13" aria-hidden="true"><rect width="18" height="13" fill="#012169"/><path d="M0 0L18 13M18 0L0 13" stroke="#FFFFFF" stroke-width="2.4"/><path d="M0 0L18 13M18 0L0 13" stroke="#C8102E" stroke-width="1.1"/><path d="M9 0V13M0 6.5H18" stroke="#FFFFFF" stroke-width="3.6"/><path d="M9 0V13M0 6.5H18" stroke="#C8102E" stroke-width="2"/></svg><span>EN</span>
+          </a>
+        </div>
+        <button class="menu" id="menuBtn" type="button" aria-label="Buka navigasi" aria-expanded="false"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button>
+      </div>
     </div>
   </header>
 
@@ -33,29 +49,29 @@
         </div>
 
         <div class="report-meta-row">
-          <span>PROJECT 10</span>
+          <span>PROJECT 09</span>
           <span>·</span>
-          <span>ALGORITHMS / WEB APP</span>
-          <span>·</span><span>2025-08</span>
+          <span class="meta-chip"><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg><span>APP &amp; DATA</span></span>
+          <span>·</span><span class="meta-chip"><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg><span>2025-08</span></span>
           <span>·</span>
-          <span>1 min read</span>
-          <span>·</span><span class="oss-pill">Open Source</span>
+          <span class="meta-chip"><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>1 menit baca</span></span>
+          <span>·</span><span class="oss-pill"><svg class="ui-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg><span>Open Source</span></span>
         </div>
 
         <h1 class="page-title">Transto — Travel Route Optimizer<span style="color:#777777">.</span></h1>
-        <p class="page-lead">Aplikasi web optimasi rute perjalanan kereta dan pesawat berdasarkan harga termurah atau durasi tercepat menggunakan representasi graf dan algoritma Uniform Cost Search (UCS).</p>
+        <p class="page-lead">Optimasi rute perjalanan kereta dan pesawat termurah atau tercepat berbasis graf dan UCS.</p>
 
-        <div class="tags" style="margin-top:20px;"><span>Uniform Cost Search</span><span>Graph</span><span>Flask</span><span>Selenium</span></div>
+        <div class="tags" style="margin-top:20px;"><span>Uniform Cost Search</span><span>Graph</span><span>Flask</span></div>
 
         <div class="report-actions">
-          <a class="btn" href="https://github.com/rakan416/transto" target="_blank" rel="noreferrer noopener">Lihat Source Code di GitHub ↗</a>
+          <a class="btn" href="https://github.com/rakan416/transto" target="_blank" rel="noreferrer noopener"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>Lihat Source Code di GitHub</span><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
           
-          <a class="btn ghost" href="../../projects/index.html">← Semua Proyek</a>
+          <a class="btn ghost" href="../../projects/index.html"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span>Semua Proyek</span></a>
         </div>
 
         
           <div class="metrics-grid">
-            <div class="metric-box"><span>Algoritma</span><strong>Uniform Cost Search</strong></div><div class="metric-box"><span>Struktur Data</span><strong>Weighted Graph</strong></div><div class="metric-box"><span>Akuisisi</span><strong>Selenium Scraper</strong></div><div class="metric-box"><span>Backend</span><strong>Flask + Docker</strong></div>
+            <div class="metric-box"><span>Algoritma</span><strong>Uniform Cost Search</strong></div><div class="metric-box"><span>Backend</span><strong>Flask + Docker</strong></div><div class="metric-box"><span>Struktur Data</span><strong>Weighted Graph</strong></div><div class="metric-box"><span>Akuisisi</span><strong>Selenium Scraper</strong></div>
           </div>
         
       </div>
@@ -65,15 +81,15 @@
       <div class="wrap">
         
           <details class="toc-mobile">
-            <summary>Daftar Isi Laporan (2)</summary>
+            <summary><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Daftar Isi Laporan (2)</span></summary>
             <ul class="toc-list"><li class="level-2"><a href="#1-pemodelan-graf-algoritma-uniform-cost-search-ucs">1. Pemodelan Graf &amp; Algoritma Uniform Cost Search (UCS)</a></li><li class="level-2"><a href="#2-stack-fitur-aplikasi">2. Stack &amp; Fitur Aplikasi</a></li></ul>
           </details>
         
 
         <div class="report-layout">
           <article class="prose">
-            <h1 id="transto-travel-route-optimizer" tabindex="-1">Transto — Travel Route Optimizer</h1>
-<p><strong>Transto</strong> adalah aplikasi web perencana perjalanan berbasis <strong>Flask</strong> yang dikembangkan bersama <strong>M. Faiz Febriawan</strong> dan <strong>Dafinna A. Kirana</strong> untuk mata kuliah <em>Desain dan Analisis Algoritma</em>. Aplikasi ini membantu pengguna menemukan rute perjalanan pesawat maupun kereta terbaik berdasarkan <strong>biaya termurah</strong> atau <strong>durasi tersingkat</strong>.</p>
+            
+            <p><strong>Transto</strong> adalah aplikasi web perencana perjalanan berbasis <strong>Flask</strong> yang dikembangkan bersama <strong>M. Faiz Febriawan</strong> dan <strong>Dafinna A. Kirana</strong> untuk mata kuliah <em>Desain dan Analisis Algoritma</em>. Aplikasi ini membantu pengguna menemukan rute perjalanan pesawat maupun kereta terbaik berdasarkan <strong>biaya termurah</strong> atau <strong>durasi tersingkat</strong>.</p>
 <h2 id="1-pemodelan-graf-algoritma-uniform-cost-search-ucs" tabindex="-1">1. Pemodelan Graf &amp; Algoritma Uniform Cost Search (UCS)</h2>
 <p>Jaringan rute transportasi direpresentasikan sebagai graf berbobot (<em>weighted graph</em> yang tersimpan dalam <code>full_graph.pickle</code>): setiap <strong>kota</strong> bertindak sebagai <em>node</em> dan setiap jadwal <strong>tiket</strong> penghubung bertindak sebagai <em>edge</em> berbiaya fleksibel (harga tiket atau lama perjalanan).</p>
 <figure class="report-visual report-mermaid-wrap"><pre class="mermaid">flowchart LR
@@ -94,7 +110,7 @@
 
           
             <aside class="toc-sidebar" aria-label="Daftar Isi">
-              <div class="toc-title">Daftar Isi</div>
+              <div class="toc-title"><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Daftar Isi</span></div>
               <ul class="toc-list"><li class="level-2"><a href="#1-pemodelan-graf-algoritma-uniform-cost-search-ucs">1. Pemodelan Graf &amp; Algoritma Uniform Cost Search (UCS)</a></li><li class="level-2"><a href="#2-stack-fitur-aplikasi">2. Stack &amp; Fitur Aplikasi</a></li></ul>
             </aside>
           
@@ -116,9 +132,9 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <span>© 2026 Rakan Refaya Dewangga</span>
-      <span>-</span>
-      <a href="#top">Back to top ↑</a>
+      <span>© rakan416</span>
+      <span>Data Science · AI</span>
+      <a class="footer-top-link" href="#top"><span>Kembali ke atas</span><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></a>
     </div>
   </footer>
 

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Extracting 9 scam entity classes from Indonesian online forums using fine-tuned IndoBERT." />
+  <title>NER for Fraud Identification — Rakan Refaya Dewangga — Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/img/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/img/apple-touch-icon.png" />
+  <link rel="alternate" hreflang="id" href="../../../projects/ner-for-fraud-identification/index.html" />
+  <link rel="alternate" hreflang="en" href="./index.html" />
+  <link rel="stylesheet" href="../../../assets/css/style.css" />
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css" />
+</head>
+<body id="top">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../index.html">RRD<span>+</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../../index.html#about">About</a><a href="../../index.html#skills">Skills</a><a href="../../index.html#work">Projects</a><a href="../../index.html#experience">Experience</a><a href="../../index.html#contact">Contact</a>
+        <a href="../../projects/index.html" class="active">All Projects</a>
+      </nav>
+      <div class="nav-actions">
+        
+        <div class="lang-switch" role="group" aria-label="Select language">
+          <a class="lang-btn" href="../../../projects/ner-for-fraud-identification/index.html" hreflang="id" data-lang-switch="id" title="Bahasa Indonesia">
+            <svg class="flag-icon" width="18" height="13" viewBox="0 0 18 13" aria-hidden="true"><rect width="18" height="6.5" fill="#CE1126"/><rect y="6.5" width="18" height="6.5" fill="#F6F6F6"/></svg><span>ID</span>
+          </a>
+          <a class="lang-btn active" href="./index.html" hreflang="en" data-lang-switch="en" aria-current="page" title="English">
+            <svg class="flag-icon" width="18" height="13" viewBox="0 0 18 13" aria-hidden="true"><rect width="18" height="13" fill="#012169"/><path d="M0 0L18 13M18 0L0 13" stroke="#FFFFFF" stroke-width="2.4"/><path d="M0 0L18 13M18 0L0 13" stroke="#C8102E" stroke-width="1.1"/><path d="M9 0V13M0 6.5H18" stroke="#FFFFFF" stroke-width="3.6"/><path d="M9 0V13M0 6.5H18" stroke="#C8102E" stroke-width="2"/></svg><span>EN</span>
+          </a>
+        </div>
+        <button class="menu" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+    <div class="page-header">
+      <div class="wrap">
+        <div class="breadcrumb">
+          <a href="../../index.html">Home</a>
+          <span>/</span>
+          <a href="../../projects/index.html">Projects</a>
+          <span>/</span>
+          <span>NER for Fraud Identification</span>
+        </div>
+
+        <div class="report-meta-row">
+          <span>PROJECT 02</span>
+          <span>·</span>
+          <span class="meta-chip"><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg><span>NLP</span></span>
+          <span>·</span><span class="meta-chip"><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg><span>2025-11</span></span>
+          <span>·</span>
+          <span class="meta-chip"><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>3 min read</span></span>
+          <span>·</span><span class="oss-pill"><svg class="ui-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg><span>Open Source</span></span>
+        </div>
+
+        <h1 class="page-title">NER for Fraud Identification<span style="color:#777777">.</span></h1>
+        <p class="page-lead">Extracting 9 scam entity classes from Indonesian online forums using fine-tuned IndoBERT.</p>
+
+        <div class="tags" style="margin-top:20px;"><span>IndoBERT</span><span>NER</span><span>HuggingFace</span></div>
+
+        <div class="report-actions">
+          <a class="btn" href="https://github.com/rakan416/ner-for-fraud-identification" target="_blank" rel="noreferrer noopener"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>View Source on GitHub</span><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+          <a class="btn ghost" href="https://huggingface.co/rakan416/indobert-ner-for-fraud-identification" target="_blank" rel="noreferrer noopener"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Live Demo</span></a>
+          <a class="btn ghost" href="../../projects/index.html"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span>All Projects</span></a>
+        </div>
+
+        
+          <div class="metrics-grid">
+            <div class="metric-box"><span>Award</span><strong>PKM-AMLI Silver Medal</strong></div><div class="metric-box"><span>Token Acc</span><strong>95.4%</strong></div><div class="metric-box"><span>Entity F1</span><strong>0.80</strong></div><div class="metric-box"><span>Corpus</span><strong>4,061 Texts</strong></div>
+          </div>
+        
+      </div>
+    </div>
+
+    <section class="report-section">
+      <div class="wrap">
+        
+          <details class="toc-mobile">
+            <summary><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Report Contents (4)</span></summary>
+            <ul class="toc-list"><li class="level-2"><a href="#1-custom-9-class-fraud-entity-annotation-schema">1. Custom 9-Class Fraud Entity Annotation Schema</a></li><li class="level-2"><a href="#2-architecture-fine-tuning-configuration">2. Architecture &amp; Fine-Tuning Configuration</a></li><li class="level-3"><a href="#training-hyperparameters-nerextractionipynb">Training Hyperparameters (ner_extraction.ipynb)</a></li><li class="level-2"><a href="#3-quantitative-evaluation-results">3. Quantitative Evaluation Results</a></li></ul>
+          </details>
+        
+
+        <div class="report-layout">
+          <article class="prose">
+            
+            <p>This research project identifies evolving online scam patterns across Indonesian online forums using <strong>IndoBERT</strong>-based <em>Named Entity Recognition</em> (NER). Developed by our UNESA Data Science team (<em>Rakan Refaya Dewangga, Moch. Faiz Febriawan, and Alisha Deana Tabina</em>), this work won the <strong>Silver Medal (2nd Place)</strong> at <strong>PKM-AMLI 2025</strong> hosted by Gorontalo State University (UNG).</p>
+<ul>
+<li><strong>Public Dataset:</strong> <a href="https://www.kaggle.com/datasets/rakan416/scamtags-indonesian-ner-for-fraud-identification" target="_blank" rel="noreferrer noopener">ScamTags Indonesian NER Dataset (Kaggle)</a></li>
+<li><strong>Trained Model:</strong> <a href="https://huggingface.co/rakan416/indobert-ner-for-fraud-identification" target="_blank" rel="noreferrer noopener">rakan416/indobert-ner-for-fraud-identification (HuggingFace)</a></li>
+</ul>
+<div class="callout callout-note"><div class="callout-title">NOTE</div><div class="callout-body"><p>The full corpus collected from Twitter/X, Reddit, and Quora (2020 – mid-2025) totals <strong>4,061 text entries</strong>, with <strong>1,056 entries</strong> manually annotated in BIO format (<em>950 train / 106 validation</em>) and <strong>3,005 entries</strong> processed by the automated extraction pipeline.</p>
+</div></div>
+<h2 id="1-custom-9-class-fraud-entity-annotation-schema" tabindex="-1">1. Custom 9-Class Fraud Entity Annotation Schema</h2>
+<p>Unlike generic NER schemas (<code>PER/ORG/LOC</code>), we designed a domain-specific entity taxonomy using <em>Beginning–Inside–Outside</em> (BIO) tagging so the system directly decomposes the anatomy of a fraud incident.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Entity Tag</th>
+<th style="text-align:left">Role Description</th>
+<th style="text-align:left">Context Examples</th>
+<th style="text-align:center">Support (Val)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>MODUS</code></td>
+<td style="text-align:left">Scam type or scheme</td>
+<td style="text-align:left"><em>triangle scam</em>, <em>fake investment</em></td>
+<td style="text-align:center">165</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>ACTION</code></td>
+<td style="text-align:left">Perpetrator action or instruction</td>
+<td style="text-align:left"><em>transfer</em>, <em>click link</em>, <em>block</em></td>
+<td style="text-align:center">151</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>PRODUK</code></td>
+<td style="text-align:left">Bait product or item</td>
+<td style="text-align:left"><em>car</em>, <em>land</em>, <em>iPhone</em></td>
+<td style="text-align:center">54</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>PERSON</code></td>
+<td style="text-align:left">Perpetrator or related identity</td>
+<td style="text-align:left"><em>admin</em>, <em>scammer</em>, account handle</td>
+<td style="text-align:center">32</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>PLATFORM</code></td>
+<td style="text-align:left">Medium or platform where it occurred</td>
+<td style="text-align:left"><em>WhatsApp</em>, <em>Instagram</em>, <em>Telegram</em></td>
+<td style="text-align:center">27</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>NOMINAL</code></td>
+<td style="text-align:left">Financial loss or requested amount</td>
+<td style="text-align:left"><em>5 million</em>, <em>925k</em>, <em>100k</em></td>
+<td style="text-align:center">26</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>LAYANAN</code></td>
+<td style="text-align:left">Service offered as cover</td>
+<td style="text-align:left"><em>marketplace trade</em>, <em>game top-up</em></td>
+<td style="text-align:center">21</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>KONTAK</code></td>
+<td style="text-align:left">Perpetrator contact details</td>
+<td style="text-align:left">phone number, <em>email</em></td>
+<td style="text-align:center">10</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>REK</code></td>
+<td style="text-align:left">Bank account or e-wallet account</td>
+<td style="text-align:left"><em>BCA 123xxxx</em>, <em>Mandiri</em>, <em>Dana</em></td>
+<td style="text-align:center">8</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-architecture-fine-tuning-configuration" tabindex="-1">2. Architecture &amp; Fine-Tuning Configuration</h2>
+<p>The pretrained <a href="https://huggingface.co/indobenchmark/indobert-base-p2" target="_blank" rel="noreferrer noopener"><code>indobenchmark/indobert-base-p2</code></a> backbone (12 <em>Transformer layers</em>) underwent <em>full fine-tuning</em> across all <strong>123,865,363 parameters</strong> with its <em>WordPiece tokenizer</em>.</p>
+<figure class="report-visual report-mermaid-wrap"><pre class="mermaid">flowchart LR
+  A[&quot;Forum Scraping 4,061 Texts&quot;] --&gt; B[&quot;Case Folding &amp; Noise Removal&quot;]
+  B --&gt; C[&quot;BIO Schema Annotation (1,056 Texts)&quot;]
+  C --&gt; D[&quot;9:1 Split (950 Train / 106 Val)&quot;]
+  D --&gt; E[&quot;IndoBERT Full Fine-Tuning (5 Epochs)&quot;]
+  E --&gt; F[&quot;Entity Extraction on 3,005 Main Corpus&quot;]</pre></figure>
+<p>For each token <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> with final hidden representation <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mn>768</mn></msup></mrow><annotation encoding="application/x-tex">h_i \in \mathbb{R}^{768}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">768</span></span></span></span></span></span></span></span></span></span></span></span>, BIO label probabilities are computed via linear projection and <em>Softmax</em>, while entity-level performance is measured using <em>F1-Score</em>:</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mi>k</mi><mo>∣</mo><msub><mi>h</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msubsup><mi>w</mi><mi>k</mi><mi mathvariant="normal">⊤</mi></msubsup><msub><mi>h</mi><mi>i</mi></msub><mo>+</mo><msub><mi>b</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mrow><munder><mo>∑</mo><mi>j</mi></munder><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><msubsup><mi>w</mi><mi>j</mi><mi mathvariant="normal">⊤</mi></msubsup><msub><mi>h</mi><mi>i</mi></msub><mo>+</mo><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mo>⋅</mo><mtext>Precision</mtext><mo>⋅</mo><mtext>Recall</mtext></mrow><mrow><mtext>Precision</mtext><mo>+</mo><mtext>Recall</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(y_i = k \mid h_i) = \frac{\exp(w_k^\top h_i + b_k)}{\sum_{j} \exp(w_j^\top h_i + b_j)}, \qquad F_1 = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.6828em;vertical-align:-1.1567em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5261em;"><span style="top:-2.2791em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.162em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">exp</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8309em;"><span style="top:-2.4231em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.413em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop">exp</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-2.4169em;margin-left:-0.0269em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2831em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1567em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1408em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">Precision</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">Recall</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">Precision</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">Recall</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<h3 id="training-hyperparameters-nerextractionipynb" tabindex="-1">Training Hyperparameters (<code>ner_extraction.ipynb</code>)</h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">python</span><button type="button" class="copy-code-btn" data-copy-code>Copy</button></div><pre><code class="hljs">training_args = TrainingArguments(
+    num_train_epochs=<span class="hljs-number">5</span>,
+    learning_rate=<span class="hljs-number">2e-5</span>,
+    per_device_train_batch_size=<span class="hljs-number">16</span>,
+    optim=<span class="hljs-string">&quot;adamw_torch&quot;</span>,
+    lr_scheduler_type=<span class="hljs-string">&quot;cosine&quot;</span>,
+    warmup_ratio=<span class="hljs-number">0.1</span>,
+    weight_decay=<span class="hljs-number">0.01</span>,
+)
+</code></pre></div>
+<h2 id="3-quantitative-evaluation-results" tabindex="-1">3. Quantitative Evaluation Results</h2>
+<p>After 5 epochs (<code>310 global steps</code>, <code>train_loss = 0.2868</code>, <code>eval_loss = 0.1590</code>), the model achieved <strong>95.41% Token Accuracy</strong>, <strong>78.97% Entity Precision</strong>, <strong>80.57% Entity Recall</strong>, and <strong>79.76% Micro F1-Score</strong> (<code>weighted avg F1 = 0.80</code>) across 494 validation entities.</p>
+<figure class="report-visual report-chart-wrap"><div class="chart-canvas-box" style="height:360px"><canvas class="report-chart" data-chart-b64="eyJ0eXBlIjoiYmFyIiwiZGF0YSI6eyJsYWJlbHMiOlsiQUNUSU9OIiwiTU9EVVMiLCJOT01JTkFMIiwiUExBVEZPUk0iLCJMQVlBTkFOIiwiS09OVEFLIiwiUEVSU09OIiwiUFJPRFVLIiwiUkVLIl0sImRhdGFzZXRzIjpbeyJsYWJlbCI6IlByZWNpc2lvbiIsImRhdGEiOlswLjk1LDAuODYsMC44MSwwLjY1LDAuNzEsMC41LDAuNjMsMC40OSwwLjU3XSwiYmFja2dyb3VuZENvbG9yIjoiI2VjZWNlYyJ9LHsibGFiZWwiOiJSZWNhbGwiLCJkYXRhIjpbMC45MywwLjg2LDAuODUsMC44MSwwLjU3LDAuOCwwLjUzLDAuNTcsMC41XSwiYmFja2dyb3VuZENvbG9yIjoiIzlhOWE5YSJ9LHsibGFiZWwiOiJGMS1TY29yZSIsImRhdGEiOlswLjk0LDAuODYsMC44MywwLjcyLDAuNjMsMC42MiwwLjU4LDAuNTMsMC41M10sImJhY2tncm91bmRDb2xvciI6IiM1ODU4NTgifV19LCJvcHRpb25zIjp7InJlc3BvbnNpdmUiOnRydWUsIm1haW50YWluQXNwZWN0UmF0aW8iOmZhbHNlLCJwbHVnaW5zIjp7ImxlZ2VuZCI6eyJsYWJlbHMiOnsiY29sb3IiOiIjZDRkNGQ0In19fSwic2NhbGVzIjp7IngiOnsidGlja3MiOnsiY29sb3IiOiIjYThhOGE4In0sImdyaWQiOnsiY29sb3IiOiIjMjQyNDI0In19LCJ5Ijp7Im1pbiI6MCwibWF4IjoxLjA1LCJ0aWNrcyI6eyJjb2xvciI6IiNhOGE4YTgifSwiZ3JpZCI6eyJjb2xvciI6IiMyNDI0MjQifX19fX0="></canvas></div><figcaption>Precision, Recall, and F1-Score per entity class on IndoBERT NER validation evaluation (494 entities).</figcaption></figure>
+<div class="callout callout-tip"><div class="callout-title">TIP</div><div class="callout-body"><p>High-support entities such as <strong><code>ACTION</code></strong> (<code>F1 = 0.94</code>), <strong><code>MODUS</code></strong> (<code>F1 = 0.86</code>), and <strong><code>NOMINAL</code></strong> (<code>F1 = 0.83</code>) were extracted with strong precision and recall, enabling automated chronology and financial-loss analysis across thousands of forum discussions.</p>
+</div></div>
+
+          </article>
+
+          
+            <aside class="toc-sidebar" aria-label="Table of Contents">
+              <div class="toc-title"><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Contents</span></div>
+              <ul class="toc-list"><li class="level-2"><a href="#1-custom-9-class-fraud-entity-annotation-schema">1. Custom 9-Class Fraud Entity Annotation Schema</a></li><li class="level-2"><a href="#2-architecture-fine-tuning-configuration">2. Architecture &amp; Fine-Tuning Configuration</a></li><li class="level-3"><a href="#training-hyperparameters-nerextractionipynb">Training Hyperparameters (ner_extraction.ipynb)</a></li><li class="level-2"><a href="#3-quantitative-evaluation-results">3. Quantitative Evaluation Results</a></li></ul>
+            </aside>
+          
+        </div>
+
+        <nav class="report-pager" aria-label="Project navigation">
+          
+            <a class="pager-card" href="../../projects/pins-location-recommender/index.html">
+              <span>← Previous Project</span>
+              <strong>PINS — AI Billboard Location Recommender</strong>
+            </a>
+          
+          
+            <a class="pager-card next" href="../../projects/traditional-food-classification/index.html">
+              <span>Next Project →</span>
+              <strong>Indonesian Traditional Food Classification</strong>
+            </a>
+          
+        </nav>
+      </div>
+    </section>
+  
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Rakan Refaya Dewangga</span>
+      <span>Data Science · AI</span>
+      <a class="footer-top-link" href="#top"><span>Back to top</span><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></a>
+    </div>
+  </footer>
+
+  <script src="../../../assets/vendor/chartjs/chart.umd.min.js"></script>
+  <script src="../../../assets/vendor/mermaid/mermaid.min.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>
